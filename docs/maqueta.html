@@ -3,65 +3,795 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maqueta — Lliphi Studio</title>
+<title>Maqueta de Lliphi Studio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-/* Variables de respaldo: imitan las del anfitrión donde se mostró la maqueta. */
-:root{color-scheme:light;
---bg-primary:#ffffff;--surface-1:#f4f3ef;--surface-2:#ffffff;
---text-primary:#1c1c1e;--text-secondary:#6b6b66;--text-muted:#8e8e88;
---text-accent:#2563eb;--text-success:#15803d;--text-warning:#b45309;--text-danger:#b91c1c;
---border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.24);--border-accent:#2563eb;--border-danger:#dc2626;--border-warning:#d97706;
---bg-accent:#dbe7fd;--bg-accent-muted:#eef3fe;--bg-success:#dcfce7;--bg-warning:#fef3c7;--bg-danger:#fee2e2;
---fill-accent:#2563eb;--fill-success:#16a34a;--fill-warning:#d97706;--fill-danger:#dc2626;--fill-ghost-selected:rgba(0,0,0,.06);
---on-accent:#ffffff;--radius:8px;
---font-sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--font-voice:Georgia,"Source Serif 4",serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
---bg-primary:#1c1c1e;--surface-1:#242426;--surface-2:#2c2c2e;
---text-primary:#f5f5f0;--text-secondary:#a0a09a;--text-muted:#7c7c76;
---text-accent:#7aa7ff;--text-success:#4ade80;--text-warning:#fbbf24;--text-danger:#f87171;
---border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.24);--border-accent:#7aa7ff;
---bg-accent:#1e3a6e;--bg-accent-muted:#1a2740;--bg-success:#14532d;--bg-warning:#4a3410;--bg-danger:#4c1d1d;
---fill-ghost-selected:rgba(255,255,255,.08)}}
-body{margin:0;padding:24px 16px;background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.5}
-main{max-width:1100px;margin:0 auto}
-.encabezado{margin:0 0 14px}.encabezado h1{font-size:18px;font-weight:600;margin:0}
-.encabezado p{margin:4px 0 0;color:var(--text-secondary);font-size:12px}
-button{font:inherit;color:var(--text-primary);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:var(--radius);cursor:pointer}
-input,select,textarea{font:inherit;color:inherit}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-</style>
-<style>
-/* La metáfora de Lliphi Studio: Una mesa de diseño: las rampas OKLCH a la izquierda y la maqueta del escritorio pintada en vivo a la derecha, con el cambio de claro a oscuro. Los destinos que hay que regenerar, al pie. Acento propio #c53133; en la app el color sale del tema de KDE. */
-.nota-maqueta{color:var(--text-secondary);font-size:13px;margin:0 0 12px;max-width:820px}
-.win{border:0.5px solid var(--border);border-radius:12px;overflow:hidden;font-size:12px;background:var(--surface-2);box-shadow:0 8px 30px rgb(0 0 0 / .10)}
-.tit{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:0.5px solid var(--border);background:var(--surface-1)}
-.mut{color:var(--text-secondary);font-size:11px}
-.row{display:flex;align-items:center;gap:6px}
-.btn{font-size:11px;padding:3px 9px}
-.pane{border-right:0.5px solid var(--border);padding:8px;overflow:hidden}
-.dt{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+/* La metáfora: una mesa de diseño. Las rampas OKLCH a la izquierda, el escritorio de muestra pintado en vivo con ellas
+   en el centro y los destinos que hay que regenerar al pie. El marco de la ventana usa Lliphi Claro y Oscuro con el
+   acento propio del studio (#c53133); en la app, el marco sale de Kirigami.Theme y solo el escritorio de muestra lleva
+   los colores de los tokens. */
+:root{
+  --n0:#fbfcfd;--n1:#f2f3f5;--n2:#ecedef;--n3:#e0e1e5;--n4:#ccced2;--n5:#66676c;--n6:#4b4d53;--n7:#1d1f24;
+  --acento:#c53133;--acento-t:#a8282a;--acento-f:color-mix(in oklab,#c53133 14%,transparent);
+  --pos:#137738;--neg:#b63132;--neu:#915b00;--info:#286cab;
+  --ui:Inter,"Noto Sans",system-ui,sans-serif;--mono:"JetBrains Mono","JetBrainsMono Nerd Font",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --n0:#101012;--n1:#161719;--n2:#1b1c1e;--n3:#232426;--n4:#3d3e42;--n5:#97989c;--n6:#bcbec1;--n7:#eaebed;
+  --acento:#e5484d;--acento-t:#ff9a93;--acento-f:color-mix(in oklab,#e5484d 20%,transparent);
+  --pos:#6fc884;--neg:#fb817a;--neu:#ebb25f;--info:#7fb6ee;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--n2);color:var(--n7);font:13px/1.5 var(--ui);padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit}
+.mandos{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:0 auto 12px;max-width:1320px}
+.mandos .grupo{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.mandos .rot{color:var(--n5);margin-right:6px}
+.mandos button{border:1px solid var(--n4);background:var(--n0);padding:4px 10px;border-radius:4px;cursor:pointer}
+.mandos button[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:#fff}
+:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+.nota-maqueta{max-width:1320px;margin:0 auto 10px;color:var(--n5)}
+
+.ventana{max-width:1320px;margin:0 auto;background:var(--n1);border:1px solid var(--n4);border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgb(0 0 0 / .14);display:flex;flex-direction:column;position:relative}
+.ventana.celular{max-width:390px}
+.titulo{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--n2);border-bottom:1px solid var(--n3);color:var(--n6)}
+.titulo .t{flex:1;text-align:center;font-weight:500;color:var(--n7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titulo .bt{width:12px;height:12px;border-radius:50%;background:var(--n4);display:inline-block;flex:none}
+.titulo .bt.c{background:var(--acento)}
+.menu{display:flex;gap:2px;padding:2px 8px;border-bottom:1px solid var(--n3);position:relative}
+.menu>span{padding:2px 8px;border-radius:4px;cursor:default}
+.menu>span.abre{cursor:pointer}
+.menu>span.on{background:var(--n3)}
+.desplegable{position:absolute;top:100%;background:var(--n0);border:1px solid var(--n4);border-radius:10px;box-shadow:0 8px 24px rgb(0 0 0 / .18);padding:4px;z-index:6;min-width:290px;display:grid}
+.desplegable span{padding:5px 10px;border-radius:6px;display:flex;justify-content:space-between;gap:18px;cursor:pointer}
+.desplegable span:hover{background:var(--acento-f)}
+.desplegable small{color:var(--n5)}
+.desplegable hr{border:0;border-top:1px solid var(--n3);margin:3px 6px}
+.barra{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--n3);flex-wrap:wrap;min-width:0}
+.b{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;padding:3px 8px;border-radius:6px;white-space:nowrap;cursor:pointer}
+.b:hover{background:var(--n3)}
+.b i{font-size:15px;color:var(--n6)}
+.b.marco{border-color:var(--n4);background:var(--n0)}
+.b.prim{background:var(--acento);border-color:var(--acento);color:#fff}
+.b.prim i{color:#fff}
+.b[disabled]{opacity:.45;cursor:not-allowed}
+.b kbd{font:11px var(--ui);color:var(--n5)}
+.b.prim kbd{color:#ffffffc0}
+.sep{width:1px;height:18px;background:var(--n3);flex:none}
+.esp{flex:1}
+.donde{font-weight:600;flex:0 1 auto;max-width:40%;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donde i{color:var(--acento);font-size:17px}
+.segm{display:inline-flex;border:1px solid var(--n4);border-radius:6px;overflow:hidden;flex:none}
+.segm button{border:0;background:var(--n0);padding:3px 10px;cursor:pointer}
+.segm button+button{border-left:1px solid var(--n4)}
+.segm button[aria-pressed="true"]{background:var(--acento);color:#fff}
+.celular .menu,.celular .solo-esc{display:none!important}
+
+.cuerpo{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:640px}
+.rampas{border-right:1px solid var(--n3);background:var(--n1);display:flex;flex-direction:column;min-width:0}
+.pestanas{display:flex;border-bottom:1px solid var(--n3);padding:0 6px}
+.pestanas button{border:0;background:none;padding:8px 10px;color:var(--n5);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.pestanas button[aria-selected="true"]{color:var(--n7);border-bottom-color:var(--acento)}
+.panel{padding:10px 12px;display:none;gap:10px;flex-direction:column;min-width:0}
+.panel.on{display:flex}
+h4{margin:2px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--n5);font-weight:500;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h4 small{text-transform:none;letter-spacing:0;font-weight:400}
+.rampa{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:3px}
+.rampa button{aspect-ratio:1;border-radius:5px;border:1px solid rgb(0 0 0 / .08);cursor:pointer;padding:0;position:relative;min-width:0}
+.rampa button.sel{outline:2px solid var(--acento);outline-offset:1px}
+.rampa.etq button::after{content:attr(data-l);position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:10px var(--ui);color:var(--n5)}
+.rampa.etq{margin-bottom:14px}
+.ficha-color{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;background:var(--n0);border:1px solid var(--n3);border-radius:8px;padding:7px 9px}
+.ficha-color i{width:34px;height:34px;border-radius:6px;display:block;border:1px solid rgb(0 0 0 / .08)}
+.ficha-color b{font-weight:500}
+.ficha-color .mono{color:var(--n5);font-size:11.5px;overflow-wrap:anywhere}
+.sem{display:grid;gap:2px}
+.sem div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;padding:1px 0}
+.sem i{width:14px;height:14px;border-radius:4px;border:1px solid rgb(0 0 0 / .1)}
+.sem span:last-child{font:11px var(--mono);color:var(--n5)}
+.ctl{display:grid;gap:3px}
+.ctl label{display:flex;justify-content:space-between;font-size:12px;color:var(--n6)}
+.ctl label output{font:11.5px var(--mono);color:var(--n7)}
+.ctl input[type=range]{width:100%;accent-color:var(--acento)}
+.ctl select{font:inherit;border:1px solid var(--n4);background:var(--n0);border-radius:6px;padding:3px 6px;color:var(--n7)}
+.franja{height:10px;border-radius:5px}
+.aviso{border:1px solid color-mix(in oklab,var(--c) 45%,transparent);background:color-mix(in oklab,var(--c) 10%,transparent);border-radius:8px;padding:7px 10px;font-size:12px;display:grid;gap:6px}
+.aviso .acc{display:flex;gap:6px;flex-wrap:wrap}
+.aviso .mono{overflow-wrap:anywhere}
+.suave{color:var(--n5);font-size:11.5px}
+.mono{font-family:var(--mono);font-size:12px}
+.par{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--n3)}
+.par .m{height:26px;border-radius:5px;display:grid;place-items:center;font:600 12px var(--ui)}
+.par b{font-weight:500;font-size:12px}
+.par .r{text-align:right;font:12px var(--mono)}
+.par .r small{display:block;font:11px var(--ui)}
+.v-aaa,.v-aa{color:var(--pos)}.v-aag{color:var(--neu)}.v-falla{color:var(--neg)}.v-deco{color:var(--n5)}
+
+.centro{background:var(--n3);min-width:0;display:flex;flex-direction:column}
+.lienzo{flex:1;padding:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-content:start}
+.lienzo.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lienzo .rot-var{font-size:11.5px;color:var(--n6);margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+
+/* El escritorio de muestra: todo sale de las variables --e-* que pinta el JS desde los tokens. */
+.esc{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;min-height:300px;font:11px/1.4 var(--ui);color:var(--e-t);
+  background:radial-gradient(120% 90% at 85% 100%,var(--e-fondo2),transparent 60%),radial-gradient(90% 80% at 0% 0%,var(--e-fondo3),transparent 55%),var(--e-fondo1);box-shadow:0 2px 10px rgb(0 0 0 / .2)}
+.dos .esc{min-height:260px}
+.esc .panelp{position:absolute;top:0;left:0;right:0;height:24px;display:flex;align-items:center;gap:10px;padding:0 10px;background:var(--e-panel);backdrop-filter:blur(8px);border-bottom:1px solid var(--e-sutil);font-size:10.5px;white-space:nowrap;overflow:hidden}
+.esc .panelp .lz{width:14px;height:14px;border-radius:4px;background:var(--e-ac);flex:none}
+.esc .panelp .act{font-weight:600}
+.esc .panelp .bandeja{margin-left:auto;display:flex;gap:9px;align-items:center;color:var(--e-t2)}
+.esc .panelp .bandeja i{font-size:12px}
+.esc .w{position:absolute;background:var(--e-vent);border:1px solid var(--e-sep);border-radius:var(--e-rv);box-shadow:0 10px 28px rgb(0 0 0 / .28);overflow:hidden;display:flex;flex-direction:column}
+.esc .deco{height:24px;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--e-enc);border-bottom:1px solid var(--e-sutil);font-weight:500;flex:none}
+.esc .deco .tt{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esc .deco .bc{width:10px;height:10px;border-radius:50%;background:var(--e-sep);flex:none}
+.esc .deco .bc.x{background:var(--e-ac)}
+.esc .w.inact .deco{color:var(--e-t3)}
+.esc .w.inact .deco .bc.x{background:var(--e-sep)}
+.esc .dolphin{left:4%;top:13%;width:56%;height:56%}
+.esc .dol{display:grid;grid-template-columns:30% 1fr;flex:1;min-height:0}
+.esc .lugares{background:var(--e-vent);padding:6px;display:grid;gap:1px;align-content:start;border-right:1px solid var(--e-sutil);min-width:0}
+.esc .lugares span{padding:2px 6px;border-radius:var(--e-rc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esc .lugares span.on{background:var(--e-acf);color:var(--e-t)}
+.esc .lugares small{color:var(--e-t3);font-size:9.5px;padding:4px 6px 1px;text-transform:uppercase;letter-spacing:.05em}
+.esc .vista{background:var(--e-vista);display:flex;flex-direction:column;min-width:0}
+.esc .vista .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:2px 8px;white-space:nowrap}
+.esc .vista .fila span:first-child{overflow:hidden;text-overflow:ellipsis}
+.esc .vista .fila:nth-child(even){background:var(--e-vista2)}
+.esc .vista .fila span:last-child{color:var(--e-t3)}
+.esc .vista .fila.sel{background:var(--e-sel);color:var(--e-sobre)}
+.esc .vista .fila.sel span:last-child{color:var(--e-sobre)}
+.esc .vista .pie{margin-top:auto;display:flex;gap:6px;align-items:center;padding:6px 8px;border-top:1px solid var(--e-sutil);background:var(--e-vent)}
+.esc .campo{flex:1;border:1px solid var(--e-foco);box-shadow:0 0 0 2px var(--e-focof);border-radius:var(--e-rc);padding:1px 6px;background:var(--e-vista);color:var(--e-t);min-width:0;white-space:nowrap;overflow:hidden}
+.esc .bot{border:1px solid var(--e-sep);background:var(--e-boton);border-radius:var(--e-rc);padding:1px 8px;white-space:nowrap}
+.esc .bot.p{background:var(--e-ac);border-color:var(--e-ac);color:var(--e-sobre)}
+.esc .enl{color:var(--e-enl);text-decoration:underline}
+.esc .konsole{left:40%;top:44%;width:56%;height:44%}
+.esc .term{flex:1;background:var(--e-tfondo);color:var(--e-tt);font:10px/1.45 var(--mono);padding:5px 8px;white-space:pre;overflow:hidden}
+.esc .ansi{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:4px}
+.esc .ansi i{height:7px;border-radius:2px}
+.esc .kate{left:63%;top:12%;width:33%;height:29%}
+.esc .cod{flex:1;background:var(--e-vista);font:9.5px/1.5 var(--mono);padding:4px 6px;white-space:pre;overflow:hidden;color:var(--e-t)}
+.esc .cod .ln{color:var(--e-t3)}
+.esc .noti{position:absolute;right:3%;bottom:15%;width:30%;background:var(--e-dial);border:1px solid var(--e-sep);border-radius:var(--e-rm);padding:6px 9px;box-shadow:0 8px 20px rgb(0 0 0 / .25);display:none}
+.esc .noti b{display:block;font-weight:600}
+.esc .noti span{color:var(--e-t2)}
+.esc .noti .enl{color:var(--e-enl)}
+.esc .dock{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:4px 7px;background:var(--e-panel);backdrop-filter:blur(8px);border:1px solid var(--e-sutil);border-radius:var(--e-rp)}
+.esc .dock i{font-size:14px;width:20px;height:20px;display:grid;place-items:center;border-radius:5px;color:var(--e-t2)}
+.esc .dock i.on{background:var(--e-acf);color:var(--e-act)}
+.esc .tooltip{position:absolute;left:21%;top:71%;background:var(--e-tip);color:var(--e-tipt);padding:2px 7px;border-radius:var(--e-rc);font-size:10px;white-space:nowrap}
+.esc.ancha .noti{display:block}
+.celular .esc{aspect-ratio:auto;min-height:0;padding:32px 8px 46px;display:grid;gap:8px}
+.celular .esc .w{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:150px}
+.celular .esc .kate,.celular .esc .tooltip{display:none}
+.celular .esc .noti{position:relative;right:auto;bottom:auto;width:auto;display:block}
+.celular .esc.chica{padding:0}
+
+.pagina{padding:16px;display:grid;gap:14px;align-content:start;min-width:0}
+.pagina .cab-area{display:flex;gap:12px;align-items:center;min-width:0}
+.pagina .cab-area>i{font-size:28px;color:var(--acento);width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--n0);border:1px solid var(--n4);flex:none}
+.pagina .cab-area h2{margin:0;font-size:17px;font-weight:600}
+.pagina .cab-area p{margin:0;color:var(--n5)}
+.marco{background:var(--n1);border:1px solid var(--n4);border-radius:10px;padding:12px;min-width:0}
+.marco p{margin:8px 0}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.celular .tarjetas{grid-template-columns:minmax(0,1fr)}
+.tarjeta{background:var(--n0);border:1px solid var(--n4);border-radius:10px;padding:9px 11px;display:grid;gap:3px;cursor:pointer;text-align:left;min-width:0}
+.tarjeta:hover{border-color:var(--n5)}
+.tarjeta.sel{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.tarjeta .fila{display:flex;align-items:center;gap:7px}
+.tarjeta .fila b{font-weight:600;flex:1}
+.pt{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none;background:var(--c)}
+.pt.al-dia{--c:var(--pos)}.pt.desfasado{--c:var(--neu)}.pt.sin-comprobar{--c:var(--n5)}.pt.sin-generar,.pt.ajeno{--c:var(--neg)}
+.pt.igual{--c:var(--pos)}.pt.distinto{--c:var(--neu)}.pt.falta{--c:var(--n4)}
+.archivos{display:grid;gap:0}
+.archivos button{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 6px;border:0;border-bottom:1px solid var(--n3);background:none;text-align:left;cursor:pointer;border-radius:4px}
+.archivos button.sel{background:var(--acento-f)}
+.archivos .mono{overflow-wrap:anywhere}
+.archivos .est{font-size:11.5px;color:var(--n5);text-align:right}
+.celular .archivos button{grid-template-columns:12px minmax(0,1fr)}
+.celular .archivos .est{grid-column:2;text-align:left}
+.diff{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--n4);border-radius:8px;overflow:hidden;font:11.5px/1.55 var(--mono);background:var(--n0)}
+.diff>div{min-width:0;overflow:hidden}
+.diff>div+div{border-left:1px solid var(--n4)}
+.diff .cab{font:500 11.5px var(--ui);padding:5px 9px;background:var(--n2);border-bottom:1px solid var(--n3);color:var(--n6);overflow-wrap:anywhere}
+.diff .l{padding:0 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff .l.menos{background:color-mix(in oklab,var(--neg) 14%,transparent)}
+.diff .l.mas{background:color-mix(in oklab,var(--pos) 14%,transparent)}
+.diff .l .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.previa-term{background:var(--e-tfondo);color:var(--e-tt);border-radius:8px;padding:10px 12px;font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.ansi16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.ansi16 div{border-radius:5px;padding:5px 0;text-align:center;font:10.5px var(--mono)}
+.previa-cod{border-radius:8px;padding:10px 12px;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--n3)}
+.fam .gr{font-size:22px;grid-column:1/-1;overflow-wrap:anywhere}
+
+.pasos{display:flex;gap:4px;flex-wrap:wrap}
+.pasos button{display:flex;align-items:center;gap:6px;border:1px solid var(--n4);background:var(--n0);border-radius:999px;padding:3px 11px 3px 4px;cursor:pointer}
+.pasos button[disabled]{opacity:.5;cursor:not-allowed}
+.pasos button b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--n3);font-size:11px;font-weight:600}
+.pasos button[aria-current="step"]{border-color:var(--acento)}
+.pasos button[aria-current="step"] b{background:var(--acento);color:#fff}
+.pasos button.hecho b{background:var(--pos);color:#fff}
+.tabla{display:grid;gap:0}
+.tabla>div{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;padding:5px 2px;border-bottom:1px solid var(--n3);align-items:center}
+.tabla .mono{overflow-wrap:anywhere}
+.accion{font-size:11.5px;display:flex;align-items:center;gap:5px}
+.orden{display:flex;gap:8px;align-items:center;background:var(--n0);border:1px solid var(--n4);border-radius:8px;padding:6px 9px;min-width:0}
+.orden code{font:12px var(--mono);flex:1;overflow-wrap:anywhere;min-width:0}
+.informe{background:var(--n0);border:1px solid var(--n4);border-radius:8px;padding:12px 14px;font:12px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
+
+.destinos{border-top:1px solid var(--n3);background:var(--n1);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.destinos .area{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.destinos .area:hover{background:var(--n3)}
+.destinos .area.on{border-color:var(--acento);background:var(--acento-f)}
+.destinos .area small{color:var(--n5)}
+.destinos .area .msg{color:var(--neu);font-size:11.5px}
+.destinos .ver{color:var(--n5);font-size:11.5px;white-space:nowrap}
+.salida{border-top:1px solid var(--n3);background:var(--n0);font:11.5px/1.55 var(--mono);padding:8px 12px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.salida .p{color:var(--acento-t)}.salida .ok{color:var(--pos)}.salida .ad{color:var(--neu)}.salida .mal{color:var(--neg)}.salida .t{color:var(--n5)}
+.estado{display:flex;gap:14px;padding:4px 12px;border-top:1px solid var(--n3);background:var(--n2);color:var(--n5);font-size:11.5px;flex-wrap:wrap}
+.estado .ok{color:var(--pos)}
+.estado #aviso{color:var(--n7);margin-left:auto}
+.abajo-cel{display:none}
+.celular .abajo-cel{display:flex;justify-content:space-around;border-top:1px solid var(--n3);background:var(--n1);padding:6px 4px 8px}
+.abajo-cel button{border:0;background:none;display:grid;justify-items:center;gap:1px;font-size:11px;color:var(--n5);cursor:pointer;padding:2px 6px}
+.abajo-cel button i{font-size:19px}
+.abajo-cel button[aria-pressed="true"]{color:var(--acento-t)}
+.celular .estado{display:none}
+.celular .cuerpo{grid-template-columns:minmax(0,1fr);min-height:0}
+.celular .rampas{display:none;border-right:0}
+.celular.cel-rampas .rampas{display:flex}
+.celular.cel-rampas .centro{display:none}
+.celular .destinos{display:none}
+.celular.cel-destinos .destinos{display:flex;flex-direction:column;align-items:stretch}
+.celular.cel-destinos .destinos .area{justify-content:flex-start;white-space:normal;flex-wrap:wrap}
+.celular.cel-destinos .centro,.celular.cel-destinos .rampas{display:none}
+.celular .lienzo{padding:10px}
+.celular .lienzo.dos{grid-template-columns:minmax(0,1fr)}
+.celular .pagina{padding:12px}
+.celular .diff{grid-template-columns:minmax(0,1fr)}
+.celular .diff>div+div{border-left:0;border-top:1px solid var(--n4)}
+.celular .barra .b span.tx{display:none}
+.celular .tabla>div{grid-template-columns:minmax(0,1fr);gap:2px}
+
+.capa{position:absolute;inset:0;background:rgb(16 16 18 / .42);display:flex;align-items:flex-start;justify-content:center;padding-top:70px;z-index:8}
+.celular .capa{padding-top:0;align-items:flex-end}
+.dialogo{background:var(--n1);border:1px solid var(--n4);border-radius:12px;width:min(580px,94%);box-shadow:0 12px 40px rgb(0 0 0 / .3);display:grid;max-height:calc(100% - 90px);overflow:auto}
+.celular .dialogo{width:100%;border-radius:14px 14px 0 0;max-height:92%}
+.dialogo .cab{padding:10px 14px;border-bottom:1px solid var(--n3);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dialogo .cuerpo-d{padding:12px 14px;display:grid;gap:10px;min-width:0}
+.dialogo .pie{padding:10px 14px;border-top:1px solid var(--n3);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dos-c{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.celular .dos-c{grid-template-columns:1fr}
+.opcion{display:flex;gap:8px;align-items:flex-start}
+.opcion input{accent-color:var(--acento);margin-top:3px}
+.campo-t{border:1px solid var(--n4);background:var(--n0);border-radius:6px;padding:5px 8px;font:inherit;color:var(--n7);width:100%}
+.lista-paleta{display:grid;gap:1px;max-height:300px;overflow:auto}
+.lista-paleta button{display:flex;justify-content:space-between;gap:10px;border:0;background:none;text-align:left;padding:6px 8px;border-radius:6px;cursor:pointer}
+.lista-paleta button.on,.lista-paleta button:hover{background:var(--acento-f)}
+.lista-paleta small{color:var(--n5);white-space:nowrap}
+.resp{display:grid;gap:4px}
+.resp button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;border:1px solid var(--n4);background:var(--n0);border-radius:8px;padding:7px 10px;text-align:left;cursor:pointer}
+.resp button.sel{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento)}
+.resp .suave:last-child{grid-column:1/-1}
+.estado-op{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:var(--c)}
+.metodo{max-width:1320px;margin:22px auto 0;color:var(--n6)}
+.metodo h2{font-size:15px;margin:0 0 8px;color:var(--n7)}
+.metodo ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.metodo b{color:var(--n7);font-weight:600}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main>
-<header class="encabezado"><h1>Maqueta — Lliphi Studio</h1>
-<p>Aprobada el 2026-11-18 (versión «identidad propia»).</p></header>
-<p class="nota-maqueta">Una mesa de diseño: las rampas OKLCH a la izquierda y la maqueta del escritorio pintada en vivo a la derecha, con el cambio de claro a oscuro. Los destinos que hay que regenerar, al pie.</p>
-<div id="vista" aria-label="Ventana de Lliphi Studio"></div>
-</main>
+
+<div class="mandos" role="toolbar" aria-label="Mandos de la maqueta">
+  <div class="grupo" id="g-pantalla"><span class="rot">Pantalla</span>
+    <button data-p="mesa" aria-pressed="true">Mesa de diseño</button>
+    <button data-p="ajustes">Editar la paleta</button>
+    <button data-p="esquemas">Esquemas de color</button>
+    <button data-p="plasma">Plasma</button>
+    <button data-p="terminales">Terminales</button>
+    <button data-p="pasos">Instalar en seis pasos</button>
+    <button data-p="respaldos">Respaldos</button>
+    <button data-p="sesion">Sesión de prueba</button>
+  </div>
+  <div class="grupo" id="g-tema"><span class="rot">Marco</span>
+    <button data-t="light" aria-pressed="true">Lliphi Claro</button>
+    <button data-t="dark">Lliphi Oscuro</button>
+  </div>
+  <div class="grupo" id="g-ancho"><span class="rot">Ancho</span>
+    <button data-a="escritorio" aria-pressed="true">Escritorio</button>
+    <button data-a="celular">Celular (390 px)</button>
+  </div>
+</div>
+<p class="nota-maqueta">Maqueta de composición. Los tokens, los acentos, los módulos y las órdenes son los reales de Lliphi 0.3.0; las fechas, los pesos y las salidas son de ejemplo. Mueva los deslizadores de «Ajustes»: el escritorio de muestra, las rampas y los contrastes se recalculan en OKLCH en vivo. Las demás áreas (Kvantum, Editores, Fondos, Tipografía…) se abren desde los destinos del pie.</p>
+
+<div class="ventana" id="ventana">
+  <div class="titulo"><span class="bt"></span><span class="bt"></span><span class="bt c"></span><span class="t" id="t-ventana">Mesa de diseño · Lliphi Studio</span></div>
+  <div class="menu" id="menu">
+    <span>Archivo</span><span>Editar</span><span class="abre" data-m="ver">Ver</span><span class="abre" data-m="proyecto">Proyecto</span><span class="abre" data-m="herr">Herramientas</span><span>Ayuda</span>
+  </div>
+
+  <div class="barra">
+    <button class="b" id="b-volver" hidden><i class="ti ti-arrow-left"></i><span class="tx">Mesa de diseño</span></button>
+    <span class="donde" id="donde"><i class="ti ti-color-swatch"></i><span>Mesa de diseño</span></span>
+    <span class="sep solo-esc"></span>
+    <button class="b solo-esc" data-orden="releer"><i class="ti ti-refresh"></i>Releer <kbd>F6</kbd></button>
+    <button class="b solo-esc" data-orden="verificar"><i class="ti ti-circle-check"></i>Verificar lo generado <kbd>Ctrl+T</kbd></button>
+    <button class="b solo-esc" data-orden="comprobar"><i class="ti ti-device-desktop-check"></i>Comprobar la instalación</button>
+    <span class="esp"></span>
+    <span class="segm" id="g-var" role="group" aria-label="Variante que se mira"><button data-v="claro" aria-pressed="false">Claro</button><button data-v="oscuro" aria-pressed="true">Oscuro</button><button data-v="dos" aria-pressed="false" class="solo-esc">Las dos</button></span>
+    <button class="b" id="b-paleta" title="Paleta de órdenes"><i class="ti ti-command"></i><span class="tx">Órdenes</span> <kbd class="solo-esc">Ctrl+K</kbd></button>
+    <button class="b" id="b-salida" title="La salida"><i class="ti ti-terminal"></i><span class="tx">Salida</span> <kbd class="solo-esc">F4</kbd></button>
+  </div>
+
+  <div class="cuerpo">
+    <aside class="rampas" aria-label="Rampas de color">
+      <div class="pestanas" role="tablist">
+        <button role="tab" data-q="rampas" aria-selected="true">Rampas</button>
+        <button role="tab" data-q="ajustes" aria-selected="false">Ajustes</button>
+        <button role="tab" data-q="contraste" aria-selected="false">Contraste</button>
+      </div>
+      <div class="panel on" id="q-rampas">
+        <h4>Neutros <small id="r-var">oscuro · matiz 270°</small></h4>
+        <div class="rampa etq" id="r-neutros"></div>
+        <h4>Acento <small id="r-acento-nom">rojo</small></h4>
+        <div class="rampa" id="r-acento" style="--cols:6"></div>
+        <h4>Estados <small>error · advertencia · éxito · info</small></h4>
+        <div class="rampa" id="r-estados" style="--cols:6"></div>
+        <h4>Los 16 ANSI <small>color0 a color15</small></h4>
+        <div class="rampa" id="r-ansi" style="--cols:8"></div>
+        <div class="ficha-color" id="ficha"><i></i><div><b>neutro-5</b><div class="mono">—</div></div></div>
+        <h4>Semánticos que pinta la maqueta</h4>
+        <div class="sem" id="r-sem"></div>
+      </div>
+      <div class="panel" id="q-ajustes">
+        <div class="suave">Edita <span class="mono">modulos/esquema/ajustes.json</span>. Los tokens no se tocan aquí: los escribe <span class="mono">paleta.py</span> al aplicar.</div>
+        <div class="ctl"><label for="a-preset">Acento de la variante <output id="o-var">oscuro</output></label>
+          <select id="a-preset"><option value="rojo">rojo</option><option value="azul">azul</option><option value="azul-whitesur">azul-whitesur</option><option value="verde-azul">verde-azul</option></select></div>
+        <div class="franja" id="f-acento" title="El acento a esta L y esta C en todo el círculo de matices"></div>
+        <div class="ctl"><label for="a-l">L · claridad del acento <output id="o-l"></output></label><input type="range" id="a-l" min="0.3" max="0.85" step="0.005"></div>
+        <div class="ctl"><label for="a-c">C · croma del acento <output id="o-c"></output></label><input type="range" id="a-c" min="0" max="0.3" step="0.002"></div>
+        <div class="ctl"><label for="a-h">H · matiz del acento <output id="o-h"></output></label><input type="range" id="a-h" min="0" max="360" step="0.5"></div>
+        <div class="ctl"><label for="a-mn">Matiz de los neutros <output id="o-mn"></output></label><input type="range" id="a-mn" min="0" max="360" step="1"></div>
+        <div class="ctl"><label for="a-cn">Croma de los neutros, multiplicada <output id="o-cn"></output></label><input type="range" id="a-cn" min="0" max="6" step="0.1"></div>
+        <div class="suave" id="gamut"></div>
+        <div class="aviso" id="aviso-ajustes" style="--c:var(--neu)" hidden>
+          <span id="aviso-ajustes-t">Los ajustes cambiaron.</span>
+          <span class="acc"><button class="b marco" id="b-simular-paleta"><i class="ti ti-eye"></i>Simular <kbd>F5</kbd></button><button class="b prim" id="b-aplicar-paleta"><i class="ti ti-check"></i>Aplicar la orden elegida…</button><button class="b" id="b-restablecer">Restablecer</button></span>
+        </div>
+      </div>
+      <div class="panel" id="q-contraste">
+        <div class="suave">WCAG 2.2 de la variante que se mira: texto ≥ 4,5 (AA) y ≥ 7 (AAA); controles y foco ≥ 3; el separador es decorativo.</div>
+        <div id="r-contraste"></div>
+        <div class="suave" id="r-contraste-res"></div>
+      </div>
+    </aside>
+
+    <div class="centro" id="centro">
+      <section id="s-mesa" class="lienzo" aria-label="Escritorio de muestra"></section>
+      <section id="s-area" class="pagina" hidden></section>
+      <section id="s-pasos" class="pagina" hidden></section>
+    </div>
+  </div>
+
+  <div class="destinos" id="destinos" aria-label="Destinos"></div>
+  <div class="salida" id="salida" hidden></div>
+  <div class="estado"><span>Lliphi 0.3.0 · 30 módulos · 452 archivos en generado/</span><span class="ok" id="e-verif">verificado a las 12:04</span><span>vigilando tokens/tokens.json</span><span id="aviso" role="status"></span></div>
+  <div class="abajo-cel" id="abajo-cel">
+    <button data-c="rampas"><i class="ti ti-color-swatch"></i>Rampas</button>
+    <button data-c="maqueta" aria-pressed="true"><i class="ti ti-device-desktop"></i>Maqueta</button>
+    <button data-c="destinos"><i class="ti ti-target-arrow"></i>Destinos</button>
+    <button data-c="pasos"><i class="ti ti-list-check"></i>Pasos</button>
+  </div>
+
+  <div class="capa" id="capa" hidden><div class="dialogo" role="dialog" aria-modal="true" id="dialogo"></div></div>
+</div>
+
+<section class="metodo" aria-label="Notas de método">
+  <h2>Notas de método</h2>
+  <ol>
+    <li><b>Una mesa, no un formulario.</b> Las rampas a la izquierda, el escritorio pintado con ellas al centro y los destinos al pie: el color se juzga sobre el escritorio que lo va a llevar (panel de Plasma, decoración, Dolphin, Konsole, Kate, una notificación, el dock), nunca sobre una muestra suelta.</li>
+    <li><b>Los tokens tienen una sola puerta.</b> La pestaña Ajustes edita <span class="mono">modulos/esquema/ajustes.json</span>; el escritorio se repinta al instante, pero <span class="mono">tokens.json</span> solo cambia con «Aplicar la orden elegida…», que corre <span class="mono">paleta.py --aplicar</span>. Por eso los destinos pasan a «desfasado» después de aplicar, no al mover un deslizador. Los editores visuales de la 1.x no vuelven.</li>
+    <li><b>OKLCH y contraste medidos, no estimados.</b> El JS convierte OKLCH a sRGB ajustando el croma al gamut (como coloraide) y recalcula los contrastes WCAG con cada cambio. Un acento que baja de 4,5:1 sobre la vista se ve en rojo en Contraste y en la notificación del escritorio.</li>
+    <li><b>Nada se escribe sin sus seis pasos.</b> Generar, instalar y desinstalar solo preparan el plan (plan, afectados, conflictos); ejecutar pide confirmación con el estado de operación (escritura, instalación, eliminación); luego verificar e informe. Un archivo ajeno bloquea; una base ausente solo avisa.</li>
+    <li><b>Reversible por diseño.</b> Cada instalación deja respaldo con SHA-256 y <span class="mono">UNDO.sh</span> en <span class="mono">$XDG_STATE_HOME/lliphi/respaldos/</span>; la sesión de prueba es un Plasma anidado con su propio HOME y nunca toca el escritorio real. sddm y gtk-root piden pkexec: quedan en la terminal y la tarjeta lo dice.</li>
+    <li><b>Identidad propia.</b> El marco usa el acento del studio (#c53133) y deja el color del tema solo dentro del escritorio de muestra, para que no se confunda lo que se diseña con la herramienta que lo diseña. En el celular, la mesa se reparte en cuatro pestañas: Rampas, Maqueta, Destinos y Pasos.</li>
+  </ol>
+</section>
+
 <script>
-const A={"lliphi": "#c53133"};
-const el=id=>document.getElementById(id);
-const tb=(c,t,extra)=>`<div class="tit"><i class="ti ${t[0]}" style="color:${c};font-size:15px" aria-hidden="true"></i><span style="font-weight:500">${t[1]}</span>${extra||""}</div>`;
-const vista=c=>{const L=[97,93,88,80,70,60,50,40,32,24,18,12];const neu=L.map(l=>`hsl(40 6% ${l}%)`);
-return `<div class="win">${tb(c,["ti-palette","Lliphi"],`<span class="mut">tokens.json · OKLCH</span><span style="flex:1"></span><span class="row mut">Claro <span id="sw" style="width:28px;height:15px;border-radius:8px;background:var(--border-strong);position:relative;cursor:pointer;display:inline-block"><i style="position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff"></i></span> Oscuro</span>`)}
-<div style="display:grid;grid-template-columns:200px minmax(0,1fr)">
-<div class="pane"><div class="mut" style="margin-bottom:4px">Neutros</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:8px">${neu.map(x=>`<div style="aspect-ratio:1;border-radius:4px;background:${x};border:0.5px solid var(--border)"></div>`).join("")}</div><div class="mut" style="margin-bottom:4px">Acento y los ocho con nombre</div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:8px">${["#1C1C1E","#c53133","#ea580c","#b45309","#65a30d","#0d9488","#2563eb","#7c3aed","#db2777"].map(x=>`<div style="aspect-ratio:1;border-radius:4px;background:${x}"></div>`).join("")}</div><div class="mut">Contraste 4,5:1 ✓ en los 14 destinos</div></div>
-<div style="padding:10px;background:var(--surface-1)"><div id="maq" style="border-radius:8px;overflow:hidden;border:0.5px solid var(--border-strong)"></div></div></div>
-<div class="row" style="border-top:0.5px solid var(--border);padding:6px 10px;gap:10px">${[["Plasma",1],["Konsole",0],["Kate",0],["Obsidian",1],["Iconos",1],["GTK",1]].map(d=>`<span class="row"><span class="dt" style="background:${d[1]?"var(--text-success)":c}"></span>${d[0]}</span>`).join("")}<span style="flex:1"></span><button class="btn">Generar 2</button></div></div>`};
-el("vista").innerHTML=vista("#c53133");
-{let osc=false;const maq=()=>{const f=osc?"#1C1C1E":"#FAFAF8",s=osc?"#2C2C2E":"#F0EFEA",t=osc?"#F5F5F0":"#1C1C1E",m=osc?"#A0A09A":"#6B6B66";el("maq").innerHTML=`<div style="background:${s};color:${t};padding:5px 8px;display:flex;gap:6px;align-items:center"><span class="dt" style="background:#c53133"></span><span class="dt" style="background:${m}"></span><span class="dt" style="background:${m}"></span><span style="flex:1;text-align:center;font-size:11px">Dolphin · Documentos</span></div><div style="display:grid;grid-template-columns:90px 1fr;background:${f};color:${t};height:120px"><div style="background:${s};padding:6px;font-size:11px;line-height:1.8">Inicio<br><span style="color:#c53133">Documentos</span><br>Descargas</div><div style="padding:6px;font-size:11px;line-height:1.8">qillqa<br>datafw<br><span style="color:${m}">informe.pdf · 2,1 MB</span></div></div><div style="background:${osc?"#111":"#1C1C1E"};color:#E8E8E3;font-family:var(--font-mono);font-size:10px;padding:6px 8px"><span style="color:#65a30d">edison@laptop</span> <span style="color:#2563eb">~/Documents</span> $ git status</div>`;const sw=el("sw");sw.style.background=osc?"#c53133":"var(--border-strong)";sw.firstChild.style.left=osc?"15px":"2px"};el("sw").onclick=()=>{osc=!osc;maq()};maq()}
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)}, raiz=document.documentElement, v=$('ventana');
+
+/* ---------- Color: OKLCH a sRGB con ajuste de gamut por croma, y contraste WCAG ---------- */
+function lin(L,C,H){var h=H*Math.PI/180,a=C*Math.cos(h),b=C*Math.sin(h);
+  var l=Math.pow(L+0.3963377774*a+0.2158037573*b,3),m=Math.pow(L-0.1055613458*a-0.0638541728*b,3),s=Math.pow(L-0.0894841775*a-1.2914855480*b,3);
+  return [4.0767416621*l-3.3077115913*m+0.2309699292*s,-1.2684380046*l+2.6097574011*m-0.3413193965*s,-0.0041960863*l-0.7034186147*m+1.7076147010*s];}
+function dentro(c){return c.every(function(x){return x>=-0.0005&&x<=1.0005})}
+function oklch(L,C,H){var c=lin(L,C,H),fuera=false;
+  if(!dentro(c)){fuera=true;var lo=0,hi=C;for(var i=0;i<22;i++){var mid=(lo+hi)/2;if(dentro(lin(L,mid,H)))lo=mid;else hi=mid}c=lin(L,lo,H)}
+  var hex='#'+c.map(function(x){x=Math.min(1,Math.max(0,x));x=x<=0.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-0.055;return('0'+Math.round(x*255).toString(16)).slice(-2)}).join('');
+  return {hex:hex,fuera:fuera,L:L,C:C,H:H};}
+function lum(hex){var r=[1,3,5].map(function(i){var x=parseInt(hex.substr(i,2),16)/255;return x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4)});return 0.2126*r[0]+0.7152*r[1]+0.0722*r[2]}
+function contraste(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+function coma(n,d){return n.toFixed(d===undefined?2:d).replace('.',',')}
+
+/* ---------- Los ajustes reales de modulos/esquema/ajustes.json ---------- */
+var ORIG={matiz:270,acento:{claro:'azul-whitesur',oscuro:'rojo'},
+  acentos:{'rojo':{claro:[[.545,.185,25],[.62,.17,25],[.5,.185,25]],oscuro:[[.588,.2207,26.76],[.68,.18,26.76],[.78,.13,26.76]]},
+    'azul':{claro:[[.5,.17,262],[.6,.15,262],[.46,.17,262]],oscuro:[[.56,.17,262],[.7,.13,262],[.8,.1,262]]},
+    'azul-whitesur':{claro:[[.538,.227,266.26],[.6,.19,265],[.487,.203,266.26]],oscuro:[[.56,.17,262],[.7,.13,262],[.8,.1,262]]},
+    'verde-azul':{claro:[[.5,.085,195],[.575,.09,195],[.44,.095,195]],oscuro:[[.545,.1,195],[.68,.095,195],[.76,.09,195]]}},
+  neutros:{claro:[['neutro-0',.99,.002],['neutro-1',.965,.003],['neutro-2',.945,.004],['neutro-3',.91,.005],['neutro-4',.85,.006],['neutro-5',.515,.008],['neutro-6',.42,.01],['neutro-7',.24,.01],['neutro-8',.26,.008]],
+    oscuro:[['neutro-0',.175,.004],['neutro-1',.205,.004],['neutro-2',.225,.004],['neutro-3',.26,.005],['neutro-3b',.305,.005],['neutro-4',.365,.006],['neutro-5',.68,.006],['neutro-6',.8,.005],['neutro-7',.94,.003],['neutro-8',.32,.005]]},
+  estados:{claro:[['error',.52,.17,25],['advertencia',.52,.1126,70],['éxito',.5,.13,150],['info',.52,.12,250]],oscuro:[['error',.74,.15,25],['advertencia',.8,.12,75],['éxito',.76,.13,150],['info',.76,.1,250]]},
+  ansi:{claro:['#2c2e32','#a43b38','#007835','#7e5e00','#345fb2','#8e4088','#007176','#bdbec0','#53555a','#892122','#005e28','#624800','#1e4798','#752870','#00585c','#e7e8e9'],
+    oscuro:['#323336','#f28881','#69c27e','#d0a43a','#7daafd','#d98cd2','#00c2ca','#d0d1d4','#626367','#ffaba3','#83dc97','#ebbd57','#a4c5ff','#f4a5ec','#34dde5','#f1f2f3']},
+  terminal:{claro:['#fbfcfd','#1d1f24'],oscuro:['#101012','#eaebed']}};
+var AJ=JSON.parse(JSON.stringify(ORIG)), cromaN=1, aplicados=JSON.stringify(AJ)+'|1', variante='oscuro', vistaDos=false;
+
+function paleta(vr){
+  var p={vr:vr,n:{}};
+  AJ.neutros[vr].forEach(function(x){p.n[x[0]]=oklch(x[1],Math.min(.37,x[2]*cromaN),AJ.matiz)});
+  var a=AJ.acentos[AJ.acento[vr]][vr];
+  p.ac=oklch.apply(null,a[0]);p.acs=oklch.apply(null,a[1]);p.act=oklch.apply(null,a[2]);
+  p.est=AJ.estados[vr].map(function(e){return [e[0],oklch(e[1],e[2],e[3])]});
+  p.ansi=AJ.ansi[vr];p.tf=AJ.terminal[vr][0];p.tt=AJ.terminal[vr][1];
+  var N=function(k){return p.n[k].hex}, cl=vr==='claro';
+  p.s={vista:N('neutro-0'),vista2:N('neutro-1'),ventana:N('neutro-2'),ventana2:N('neutro-3'),boton:cl?N('neutro-3'):N('neutro-3b'),
+    encabezado:cl?N('neutro-2'):N('neutro-0'),tooltip:N('neutro-8'),texto:N('neutro-7'),secundario:N('neutro-6'),inactivo:N('neutro-5'),
+    tiptexto:cl?N('neutro-0'):N('neutro-7'),separador:N('neutro-4'),sutil:cl?N('neutro-3'):N('neutro-3b'),sobre:'#fcfcfc',
+    acento:p.ac.hex,foco:cl?p.ac.hex:p.acs.hex,enlace:p.act.hex};
+  return p;
+}
+function hx(h,a){return h+('0'+Math.round(a*255).toString(16)).slice(-2)}
+function varsEsc(p){var s=p.s;
+  return ['--e-t:'+s.texto,'--e-t2:'+s.secundario,'--e-t3:'+s.inactivo,'--e-vent:'+s.ventana,'--e-vista:'+s.vista,'--e-vista2:'+s.vista2,'--e-enc:'+s.encabezado,
+    '--e-boton:'+s.boton,'--e-sep:'+s.separador,'--e-sutil:'+s.sutil,'--e-ac:'+s.acento,'--e-acf:'+hx(s.acento,.22),'--e-act:'+p.act.hex,'--e-sel:'+s.acento,'--e-sobre:'+s.sobre,
+    '--e-foco:'+s.foco,'--e-focof:'+hx(s.foco,.3),'--e-enl:'+s.enlace,'--e-tip:'+s.tooltip,'--e-tipt:'+s.tiptexto,'--e-panel:'+hx(s.ventana,p.vr==='claro'?.64:.58),'--e-dial:'+hx(s.ventana,.85),
+    '--e-tfondo:'+hx(p.tf,.8),'--e-tt:'+p.tt,'--e-fondo1:'+(p.vr==='claro'?p.n['neutro-3'].hex:p.n['neutro-0'].hex),'--e-fondo2:'+hx(s.acento,p.vr==='claro'?.45:.5),'--e-fondo3:'+hx(p.act.hex,.25),
+    '--e-rc:6px','--e-rm:10px','--e-rv:12px','--e-rp:14px'].join(';');}
+
+/* ---------- El escritorio de muestra ---------- */
+function escritorio(p,ancha){var A=p.ansi,c=function(i,t){return '<span style="color:'+A[i]+'">'+t+'</span>'};
+  var cr=contraste(p.s.enlace,p.s.vista);
+  return '<div class="esc'+(ancha?' ancha':'')+'" style="'+varsEsc(p)+'" role="img" aria-label="Escritorio de muestra en Lliphi '+(p.vr==='claro'?'Claro':'Oscuro')+'">'+
+  '<div class="panelp"><span class="lz"></span><span class="act">Dolphin</span><span>Archivo</span><span>Editar</span><span>Ver</span><span class="bandeja"><i class="ti ti-wifi"></i><i class="ti ti-volume"></i><i class="ti ti-battery-3"></i><span>mié 19 nov · 12:24</span></span></div>'+
+  '<div class="w dolphin"><div class="deco"><span class="bc"></span><span class="bc"></span><span class="tt">Documentos · Dolphin</span><span class="bc x"></span></div><div class="dol">'+
+    '<div class="lugares"><small>Lugares</small><span>Inicio</span><span class="on">Documentos</span><span>Descargas</span><span>Imágenes</span><small>Remoto</small><span>Red</span></div>'+
+    '<div class="vista"><div class="fila"><span>lliphi</span><span>carpeta</span></div><div class="fila"><span>qillqa</span><span>carpeta</span></div><div class="fila sel"><span>tokens.json</span><span>37,4 KB</span></div><div class="fila"><span>informe-semana.pdf</span><span>2,1 MB</span></div><div class="fila"><span>notas.md</span><span>4 KB</span></div>'+
+    '<div class="pie"><span class="campo">tokens|</span><span class="bot">Cancelar</span><span class="bot p">Abrir</span></div></div></div></div>'+
+  '<div class="w kate inact"><div class="deco"><span class="bc"></span><span class="bc"></span><span class="tt">paleta.py · Kate</span><span class="bc x"></span></div><div class="cod">'+
+    '<span class="ln">38 </span>'+c(5,'def')+' '+c(4,'oklch')+'(l, c, h):\n<span class="ln">39 </span>    <span style="color:'+p.s.inactivo+'"># el gamut lo ajusta coloraide</span>\n<span class="ln">40 </span>    '+c(5,'return')+' Color('+c(2,'"oklch"')+', ['+c(3,'l')+', '+c(3,'c')+', '+c(3,'h')+'])\n<span class="ln">41 </span>'+c(4,'MATIZ')+' = '+c(3,'270')+'</div></div>'+
+  '<div class="w konsole"><div class="deco"><span class="bc"></span><span class="bc"></span><span class="tt">~/Documents/lliphi : zsh · Konsole</span><span class="bc x"></span></div><div class="term">'+
+    c(2,'edison@laptop')+' '+c(4,'~/Documents/lliphi')+' '+c(5,'main')+' $ python3 herramientas/generar.py verificar\n'+c(2,'✓')+' 452 archivos · '+c(3,'1 difiere')+': sitio/generado/_cambios.md\n'+
+    c(2,'edison@laptop')+' '+c(4,'~/Documents/lliphi')+' $ ls generado\n'+c(4,'decoracion')+'  '+c(4,'esquema')+'  '+c(4,'konsole')+'  '+c(6,'tokens.json')+'  '+c(1,'UNDO.sh')+
+    '<div class="ansi">'+A.map(function(x){return '<i style="background:'+x+'"></i>'}).join('')+'</div></div></div>'+
+  '<div class="tooltip">Abrir con Kate</div>'+
+  '<div class="noti"><b>Lliphi Studio</b><span>Contraste del enlace: '+coma(cr)+':1 '+(cr>=4.5?'(AA)':'(falla)')+'</span><br><span class="enl">Ver el informe</span></div>'+
+  '<div class="dock"><i class="ti ti-apps"></i><i class="ti ti-folder on"></i><i class="ti ti-terminal-2"></i><i class="ti ti-code"></i><i class="ti ti-world"></i><i class="ti ti-settings"></i></div></div>';}
+
+/* ---------- Rampas, semánticos y contraste ---------- */
+var fichaFija=false;
+function ficha(nombre,col){var f=$('ficha');f.querySelector('i').style.background=col.hex;f.querySelector('b').textContent=nombre;
+  f.querySelector('.mono').textContent=col.hex+(col.C||col.L?' · oklch('+col.L.toFixed(3)+' '+col.C.toFixed(4)+' '+(+col.H).toFixed(1)+')':'')+(col.paso?' · ΔL '+col.paso:'')+(col.fuera?' · ajustado al gamut':'');}
+function boton(nombre,col,l){var b=document.createElement('button');b.style.background=col.hex;b.title=nombre+' '+col.hex;b.setAttribute('aria-label',nombre+' '+col.hex);if(l)b.dataset.l=l;
+  b.onmouseenter=b.onfocus=function(){ficha(nombre,col)};
+  b.onclick=function(){document.querySelectorAll('.rampa button.sel').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');fichaFija=true;ficha(nombre,col);
+    try{if(navigator.clipboard)navigator.clipboard.writeText(col.hex).catch(function(){})}catch(e){}avisar('Copiado '+col.hex)};
+  return b;}
+function pintarRampas(){var p=paleta(variante);
+  $('r-var').textContent=variante+' · matiz '+AJ.matiz+'°'+(cromaN!==1?' · croma ×'+coma(cromaN,1):'');
+  var rn=$('r-neutros');rn.innerHTML='';rn.style.setProperty('--cols',AJ.neutros[variante].length);
+  var prev=null;AJ.neutros[variante].forEach(function(x){var col=p.n[x[0]];if(prev!==null)col.paso=coma(Math.abs(x[1]-prev),3);prev=x[1];rn.appendChild(boton(x[0],col,x[0].replace('neutro-','')))});
+  $('r-acento-nom').textContent=AJ.acento[variante];
+  var ra=$('r-acento');ra.innerHTML='';[['acento base',p.ac],['acento suave',p.acs],['acento texto',p.act]].forEach(function(x){ra.appendChild(boton(x[0],x[1]))});
+  var re=$('r-estados');re.innerHTML='';p.est.forEach(function(x){re.appendChild(boton(x[0],x[1]))});
+  var rs=$('r-ansi');rs.innerHTML='';p.ansi.forEach(function(h,i){rs.appendChild(boton('color'+i,{hex:h,L:0,C:0,H:0}))});
+  var S=p.s,cl=variante==='claro',sem=[['fondo de la ventana',S.ventana,'neutro-2'],['vista',S.vista,'neutro-0'],['vista alterna',S.vista2,'neutro-1'],['botón',S.boton,cl?'neutro-3':'neutro-3b'],['texto',S.texto,'neutro-7'],['texto secundario',S.secundario,'neutro-6'],['texto inactivo',S.inactivo,'neutro-5'],['separador',S.separador,'neutro-4'],['selección',S.acento,'acento'],['foco',S.foco,cl?'acento':'acento-suave'],['enlace',S.enlace,'acento-texto']];
+  $('r-sem').innerHTML=sem.map(function(x){return '<div><i style="background:'+x[1]+'"></i><span>'+x[0]+'</span><span>'+x[2]+'</span></div>'}).join('');
+  if(!fichaFija)ficha('neutro-5',p.n['neutro-5']);
+  pintarContraste(p);}
+function veredicto(r,tipo){if(tipo==='deco')return['decorativo','v-deco'];if(tipo==='ctl')return r>=3?['≥ 3 controles','v-aa']:['falla','v-falla'];
+  if(r>=7)return['AAA','v-aaa'];if(r>=4.5)return['AA','v-aa'];if(r>=3)return['AA grande','v-aag'];return['falla','v-falla'];}
+function pintarContraste(p){var S=p.s,pares=[['Texto sobre la vista',S.texto,S.vista],['Texto sobre la ventana',S.texto,S.ventana],['Secundario sobre la ventana',S.secundario,S.ventana],['Inactivo sobre la vista',S.inactivo,S.vista],['Enlace sobre la vista',S.enlace,S.vista],['Sobre el acento (selección)',S.sobre,S.acento],['Tooltip',S.tiptexto,S.tooltip],['Error sobre la vista',p.est[0][1].hex,S.vista],['Foco sobre la ventana',S.foco,S.ventana,'ctl'],['Borde del botón',S.separador,S.boton,'ctl'],['Separador',S.separador,S.ventana,'deco']];
+  var fallas=0;$('r-contraste').innerHTML=pares.map(function(x){var r=contraste(x[1],x[2]),vd=veredicto(r,x[3]);if(vd[1]==='v-falla')fallas++;
+    return '<div class="par"><span class="m" style="background:'+x[2]+';color:'+x[1]+'">Aa</span><b>'+x[0]+'</b><span class="r">'+coma(r)+':1<small class="'+vd[1]+'">'+vd[0]+'</small></span></div>'}).join('');
+  $('r-contraste-res').textContent=fallas?fallas+' par'+(fallas>1?'es':'')+' por debajo del umbral: el informe de paleta.py fallaría.':'Todos los pares pasan: el informe de paleta.py saldría 0.';
+  $('r-contraste-res').style.color=fallas?'var(--neg)':'var(--pos)';}
+
+/* ---------- Los ajustes editables ---------- */
+function acentoActual(){return AJ.acentos[AJ.acento[variante]][variante][0]}
+function leerControles(){var a=acentoActual();$('a-preset').value=AJ.acento[variante];$('o-var').textContent=variante;
+  $('a-l').value=a[0];$('a-c').value=a[1];$('a-h').value=a[2];$('a-mn').value=AJ.matiz;$('a-cn').value=cromaN;mostrarValores();}
+function mostrarValores(){var a=acentoActual(),col=oklch(a[0],a[1],a[2]);$('o-l').textContent=a[0].toFixed(3);$('o-c').textContent=a[1].toFixed(3);$('o-h').textContent=(+a[2]).toFixed(1)+'°';
+  $('o-mn').textContent=AJ.matiz+'°';$('o-cn').textContent='×'+coma(cromaN,1);
+  var fr=[];for(var h=0;h<=360;h+=30)fr.push(oklch(a[0],a[1],h).hex);$('f-acento').style.background='linear-gradient(90deg,'+fr.join(',')+')';
+  $('gamut').textContent=col.fuera?'oklch('+a[0].toFixed(3)+' '+a[1].toFixed(3)+' '+a[2]+') queda fuera de sRGB: se ajusta el croma ('+col.hex+').':'Dentro de sRGB: '+col.hex+'.';
+  $('gamut').style.color=col.fuera?'var(--neu)':'';
+  var cambio=(JSON.stringify(AJ)+'|'+cromaN)!==aplicados;$('aviso-ajustes').hidden=!cambio;
+  if(cambio)$('aviso-ajustes-t').textContent='Los ajustes cambiaron y el escritorio ya los muestra; tokens.json sigue como estaba. «Simular» dice qué escribiría paleta.py.';}
+function alMover(){var a=acentoActual();a[0]=+$('a-l').value;a[1]=+$('a-c').value;a[2]=+$('a-h').value;AJ.matiz=+$('a-mn').value;cromaN=+$('a-cn').value;mostrarValores();repintar();}
+['a-l','a-c','a-h','a-mn','a-cn'].forEach(function(id){$(id).addEventListener('input',alMover)});
+$('a-preset').onchange=function(){AJ.acento[variante]=this.value;leerControles();repintar();};
+$('b-restablecer').onclick=function(){AJ=JSON.parse(JSON.stringify(ORIG));cromaN=1;aplicados=JSON.stringify(AJ)+'|1';leerControles();repintar();avisar('Ajustes restablecidos')};
+$('b-simular-paleta').onclick=function(){simularPaleta()};
+$('b-aplicar-paleta').onclick=function(){dialogoPaleta()};
+function simularPaleta(){var p=paleta(variante);abrirSalida(['<span class="p">$ python3 modulos/esquema/paleta.py</span>','<span class="t">simula: no escribe nada</span>',
+  'tokens/tokens.json  primitivas.'+variante+'.acento <span class="ad">→ '+p.ac.hex+'</span>','tokens/tokens.json  semanticos.'+variante+'.enlace <span class="ad">→ '+p.s.enlace+'</span>',
+  'neutros: matiz '+AJ.matiz+'°, croma ×'+coma(cromaN,1),'<span class="'+(/fallaría/.test($('r-contraste-res').textContent)?'mal':'ok')+'">contraste: '+$('r-contraste-res').textContent+'</span>','<span class="t">para escribir: paleta.py --aplicar y luego generar.py --aplicar</span>']);}
+function repintar(){pintarRampas();if(pantallaActual==='mesa'||pantallaActual==='ajustes'||pantallaActual==='respaldos'||pantallaActual==='sesion')pintarMesa();else if(AREA)pintarArea(AREA);}
+
+/* ---------- Áreas y destinos (los de studio/lliphi_app/servicios/areas.py) ---------- */
+var AREAS=[
+ {id:'esquemas',t:'Esquemas de color',i:'ti-palette',q:'Lliphi Claro y Lliphi Oscuro para KDE (.colors)',d:['esquema']},
+ {id:'plasma',t:'Plasma',i:'ti-layout-navbar',q:'El tema global, el estilo de Plasma, la decoración, la disposición, la pantalla de carga y el inicio de sesión',d:['global','estilo','decoracion','disposicion','carga-bloqueo','sddm']},
+ {id:'kvantum',t:'Kvantum',i:'ti-components',q:'El estilo de las aplicaciones Qt',d:['kvantum']},
+ {id:'terminales',t:'Konsole y terminales',i:'ti-terminal-2',q:'Konsole, Alacritty, Kitty y los 16 colores ANSI',d:['konsole','terminales']},
+ {id:'editores',t:'Editores',i:'ti-code',q:'VS Code, Positron, Zed, Kate, TeXstudio, Vim, RStudio, Octave y Spyder',d:['editores','kate','texstudio','vim','rstudio','octave','spyder']},
+ {id:'fondos',t:'Fondos',i:'ti-photo',q:'Los fondos del escritorio, claro y oscuro',d:['fondos','fondo-variante']},
+ {id:'tipografia',t:'Tipografía',i:'ti-typography',q:'Las familias y el tamaño de los tokens, y si están instaladas',d:[]},
+ {id:'iconos',t:'Iconos y cursores',i:'ti-icons',q:'Papirus y los cursores (de terceros) y las carpetas de Lliphi',d:['iconos-cursores']},
+ {id:'otros',t:'Otros destinos',i:'ti-puzzle',q:'Navegadores, LibreOffice, GTK, Obsidian, Telegram y los demás',d:['navegadores','libreoffice','gtk','obsidian','telegram','calibre','gimp','xournalpp','super-productivity','sitios-web']}];
+var DEST={
+ 'esquema':{n:'Esquemas de color',f:'KColorScheme',g:'al-dia',c:'probado',r:['color-schemes/LliphiClaro.colors','color-schemes/LliphiOscuro.colors']},
+ 'global':{n:'Temas globales',f:'Plasma/LookAndFeel',g:'al-dia',c:'probado',r:['plasma/look-and-feel/org.lliphi.claro','plasma/look-and-feel/org.lliphi.oscuro']},
+ 'estilo':{n:'Estilo de Plasma',f:'Plasma/Theme',g:'al-dia',c:'probado',r:['plasma/desktoptheme/Lliphi-claro','plasma/desktoptheme/Lliphi-oscuro']},
+ 'decoracion':{n:'Decoración de ventanas',f:'KWin/Aurorae',g:'desfasado',c:'probado',m:'ajustes.json cambió después de la última construcción',r:['aurorae/themes/Lliphi','aurorae/themes/Lliphi-claro']},
+ 'disposicion':{n:'Disposición del escritorio',f:'componente',g:'al-dia',c:'implementado',r:[]},
+ 'carga-bloqueo':{n:'Carga, salida y bloqueo',f:'componente',g:'al-dia',c:'implementado',r:[]},
+ 'sddm':{n:'Inicio de sesión (SDDM)',f:'SDDM',g:'sin-comprobar',c:'experimental',pk:1,m:'pide pkexec: queda en la terminal',r:[]},
+ 'kvantum':{n:'Kvantum',f:'Kvantum',g:'sin-comprobar',c:'implementado',m:'la verificación ya no es vigente',r:['Kvantum/Lliphi']},
+ 'konsole':{n:'Konsole',f:'Konsole',g:'al-dia',c:'probado',r:['konsole/LliphiClaro.colorscheme','konsole/LliphiOscuro.colorscheme']},
+ 'terminales':{n:'Alacritty y Kitty',f:'varios',g:'al-dia',c:'implementado',r:['alacritty/themes/lliphi-claro.toml','alacritty/themes/lliphi-oscuro.toml','kitty/themes/lliphi-claro.conf','kitty/themes/lliphi-oscuro.conf']},
+ 'editores':{n:'VS Code, Positron y Zed',f:'varios',g:'al-dia',c:'probado',r:['zed/themes/lliphi.json']},
+ 'kate':{n:'Kate',f:'syntax-highlighting',g:'al-dia',c:'probado',r:['org.kde.syntax-highlighting/themes/lliphi-claro.theme','org.kde.syntax-highlighting/themes/lliphi-oscuro.theme']},
+ 'texstudio':{n:'TeXstudio',f:'ini',g:'al-dia',c:'implementado',r:[]},'vim':{n:'Vim y Neovim',f:'vim',g:'al-dia',c:'probado',r:['nvim/site/colors/lliphi.vim']},
+ 'rstudio':{n:'RStudio',f:'rstheme',g:'al-dia',c:'implementado',r:['rstudio/themes/LliphiClaro.rstheme','rstudio/themes/LliphiOscuro.rstheme']},
+ 'octave':{n:'GNU Octave',f:'Octave',g:'al-dia',c:'experimental',r:['lliphi/variante.d/octave.py']},'spyder':{n:'Spyder',f:'Spyder',g:'al-dia',c:'experimental',r:['lliphi/variante.d/spyder.py']},
+ 'fondos':{n:'Fondos de pantalla',f:'Wallpaper/Images',g:'al-dia',c:'probado',r:['wallpapers/Lliphi','wallpapers/org.lliphi.forma','wallpapers/org.lliphi.relampago']},
+ 'fondo-variante':{n:'El fondo sigue a la variante',f:'varios',g:'al-dia',c:'implementado',r:['lliphi/seguir-variante.py','autostart/lliphi-fondo-variante.desktop']},
+ 'iconos-cursores':{n:'Iconos y cursores',f:'freedesktop · externo',g:'al-dia',c:'probado',m:'Papirus y los cursores son de terceros',r:[]},
+ 'navegadores':{n:'Zen Browser y Chrome',f:'CSS',g:'al-dia',c:'implementado',r:['chrome/userChrome.css','user.js']},'libreoffice':{n:'LibreOffice',f:'xcu',g:'al-dia',c:'implementado',r:[]},
+ 'gtk':{n:'GTK 3, GTK 4 y libadwaita',f:'CSS',g:'al-dia',c:'probado',m:'gtk-root pide pkexec: queda en la terminal',r:['gtk-3.0/lliphi-claro.css','gtk-3.0/lliphi-oscuro.css','gtk-4.0/lliphi.css']},
+ 'obsidian':{n:'Obsidian',f:'CSS',g:'al-dia',c:'probado',r:[]},'telegram':{n:'Telegram Desktop',f:'tdesktop-theme',g:'al-dia',c:'experimental',r:[]},
+ 'calibre':{n:'Calibre',f:'varios',g:'al-dia',c:'implementado',r:[]},'gimp':{n:'GIMP',f:'varios',g:'al-dia',c:'implementado',r:['GIMP/3.2/themes/Lliphi','GIMP/3.2/palettes/LliphiClaro.gpl']},
+ 'xournalpp':{n:'Xournal++',f:'gpl',g:'al-dia',c:'implementado',r:['xournalpp/palettes/Lliphi.gpl']},'super-productivity':{n:'Super Productivity',f:'CSS',g:'al-dia',c:'experimental',r:['styles.css']},
+ 'sitios-web':{n:'DuckDuckGo y GitHub',f:'CSS',g:'al-dia',c:'experimental',r:[]}};
+var TXT={'al-dia':'al día','desfasado':'desfasado','sin-comprobar':'sin comprobar','sin-generar':'sin generar'};
+var PRIO={'sin-generar':0,'desfasado':1,'sin-comprobar':2,'al-dia':3};
+function peorDe(lista){var g='al-dia';lista.forEach(function(d){if(PRIO[DEST[d].g]<PRIO[g])g=DEST[d].g});return g}
+function pendientes(){return Object.keys(DEST).filter(function(k){return DEST[k].g==='desfasado'||DEST[k].g==='sin-generar'})}
+function pintarDestinos(){var h='';AREAS.forEach(function(a){var g=a.d.length?peorDe(a.d):'al-dia',msg='',n=0;
+    a.d.forEach(function(d){if(DEST[d].g!=='al-dia'){n++;if(!msg)msg=d+': '+TXT[DEST[d].g]}});
+    if(n>1)msg=n+' piden atención';
+    h+='<button class="area'+(AREA===a.id?' on':'')+'" data-area="'+a.id+'" title="'+a.q+'"><span class="pt '+g+'"></span>'+a.t+' <small>'+a.d.length+'</small>'+(msg?'<span class="msg">'+msg+'</span>':'')+'</button>';});
+  var np=pendientes().length;
+  h+='<span class="esp"></span><span class="ver">Lliphi 0.3.0 · '+(np?np+' por regenerar':'todo al día')+'</span><button class="b prim" id="b-generar"'+(np?'':' disabled')+'><i class="ti ti-player-play"></i>Generar lo que cambió <kbd>F5</kbd></button>';
+  $('destinos').innerHTML=h;
+  $('destinos').querySelectorAll('[data-area]').forEach(function(b){b.onclick=function(){irArea(b.dataset.area)}});
+  $('b-generar').onclick=function(){if(pendientes().length)pantalla('pasos',{op:'generar'})};}
+
+/* ---------- La mesa ---------- */
+function pintarMesa(){var s=$('s-mesa');s.classList.toggle('dos',vistaDos);
+  if(vistaDos){s.innerHTML=['claro','oscuro'].map(function(vr){return '<div><div class="rot-var"><span>Lliphi '+(vr==='claro'?'Claro':'Oscuro')+'</span><span class="mono">acento '+AJ.acento[vr]+'</span></div>'+escritorio(paleta(vr),false)+'</div>'}).join('')}
+  else{var p=paleta(variante);s.innerHTML='<div><div class="rot-var"><span>Lliphi '+(variante==='claro'?'Claro':'Oscuro')+' · radios 6 · 10 · 12 · 14 px · panel al '+(variante==='claro'?'64':'58')+' %</span><span class="mono">'+p.ac.hex+' · Inter 10 pt</span></div>'+escritorio(p,true)+'</div>'}}
+
+/* ---------- La página de un área ---------- */
+var AREA=null, DSEL=null, FSEL=0;
+function pares(d){var r=DEST[d].r;return r.map(function(x,i){var e='igual';if(d==='decoracion'&&i===0)e='distinto';if(d==='kvantum')e='ajeno';return {ruta:'~/.local/share/'+x,gen:'generado/'+d+'/'+x.split('/').pop(),e:e}})}
+var TEXTO_PAR={igual:'igual a lo generado',distinto:'cambiado después de instalar',ajeno:'ajeno: Lliphi no lo instaló',falta:'no está en el escritorio','sin-generar':'falta en generado/'};
+function vistaPrevia(id){var p=paleta(variante),S=p.s,A=p.ansi;
+  if(id==='terminales'){return '<div class="previa-term" style="'+varsEsc(p)+'">'+
+    ['<span style="color:'+A[2]+'">edison@laptop</span> <span style="color:'+A[4]+'">~/Documents/lliphi</span> $ git log --oneline -3','<span style="color:'+A[3]+'">4f2a91c</span> Kvantum: los menús al 80 % (MenuOpacity)','<span style="color:'+A[3]+'">b71e0d4</span> decoración: botones de 10 px','<span style="color:'+A[1]+'">error:</span> <span style="color:'+A[9]+'">la rama wip/2026-11-19 no tiene remoto</span>'].join('\n')+
+    '<div class="ansi16">'+A.map(function(h,i){var c=contraste(h,p.tf);return '<div style="background:'+h+';color:'+(lum(h)>.35?'#1d1f24':'#fcfcfc')+'" title="color'+i+' · '+coma(c,1)+':1 sobre el fondo">'+i+'</div>'}).join('')+'</div></div>'+
+    '<div class="suave">Pasar sobre un color dice su contraste contra el fondo de la terminal. Konsole al 80 % de opacidad (efectos.opacidad-konsole).</div>';}
+  if(id==='editores'){return '<div class="previa-cod" style="background:'+S.vista+';color:'+S.texto+'">'+
+    '<span style="color:'+S.inactivo+'"># modulos/esquema/paleta.py</span>\n<span style="color:'+A[5]+'">def</span> <span style="color:'+A[4]+'">contraste</span>(a: Color, b: Color) -> <span style="color:'+A[6]+'">float</span>:\n    <span style="color:'+A[2]+'">"""Razón WCAG 2.2 entre dos colores."""</span>\n    <span style="color:'+A[5]+'">return</span> a.contrast(b, method=<span style="color:'+A[2]+'">"wcag21"</span>)\n\n<span style="color:'+A[4]+'">UMBRAL_TEXTO</span> = <span style="color:'+A[3]+'">4.5</span>  <span style="color:'+S.inactivo+'"># AA</span>\n<span style="background:'+S.acento+';color:'+S.sobre+'">seleccion = paleta.primitivas()</span></div>';}
+  if(id==='tipografia'){return [['Inter','interfaz · 10 pt','instalada','Rampas, maqueta y destinos'],['JetBrainsMono Nerd Font','monoespaciada','instalada','~/lliphi $ verificar'],['Noto Sans','respaldo de la interfaz','instalada','Áéíóú ñ «» 0123456789']].map(function(f){return '<div class="fam"><b>'+f[0]+'</b><span class="v-aa">'+f[2]+'</span><span class="gr" style="font-family:\''+f[0]+'\','+(f[1]==='monoespaciada'?'monospace':'sans-serif')+'">'+f[3]+'</span><span class="suave">'+f[1]+' · fc-list : family</span></div>'}).join('');}
+  if(id==='fondos'){return '<div class="tarjetas">'+['claro','oscuro'].map(function(vr){return '<div><div class="esc chica" style="'+varsEsc(paleta(vr))+';min-height:110px;aspect-ratio:16/9"></div><div class="suave">Lliphi '+vr+' · 3840 × 2160 · forma y relámpago</div></div>'}).join('')+'</div>';}
+  if(id==='kvantum'){return '<div style="'+varsEsc(p)+';background:var(--e-vent);color:var(--e-t);border-radius:10px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px"><span style="border:1px solid var(--e-sep);background:var(--e-boton);border-radius:6px;padding:4px 12px">Botón</span><span style="background:var(--e-ac);color:var(--e-sobre);border-radius:6px;padding:4px 12px">Predeterminado</span><span style="border:1px solid var(--e-foco);box-shadow:0 0 0 2px var(--e-focof);background:var(--e-vista);border-radius:6px;padding:4px 10px;min-width:120px">Campo con foco</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:14px;height:14px;border-radius:4px;background:var(--e-ac)"></span>Casilla</span><span style="flex-basis:100%;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--e-ac) 62%,var(--e-sutil) 62%)"></span></div>';}
+  if(id==='plasma'){return '<div class="esc chica" style="'+varsEsc(p)+';min-height:190px;aspect-ratio:21/8"><div class="panelp"><span class="lz"></span><span class="act">Plasma</span><span class="bandeja"><i class="ti ti-wifi"></i><span>12:24</span></span></div><div class="w" style="position:absolute;left:6%;top:24%;width:48%;height:58%;min-height:0"><div class="deco"><span class="bc"></span><span class="bc"></span><span class="tt">Ventana activa</span><span class="bc x"></span></div></div><div class="w inact" style="position:absolute;left:46%;top:36%;width:46%;height:50%;min-height:0"><div class="deco"><span class="bc"></span><span class="bc"></span><span class="tt">Ventana inactiva</span><span class="bc x"></span></div></div><div class="dock"><i class="ti ti-apps"></i><i class="ti ti-folder on"></i><i class="ti ti-terminal-2"></i></div></div>';}
+  if(id==='esquemas'){return '<div class="tarjetas">'+['claro','oscuro'].map(function(vr){var q=paleta(vr),s=q.s;return '<div style="background:'+s.ventana+';color:'+s.texto+';border:1px solid '+s.separador+';border-radius:10px;padding:10px;display:grid;gap:6px;font-size:12px"><b>Lliphi '+(vr==='claro'?'Claro':'Oscuro')+'</b><div style="background:'+s.vista+';border-radius:6px;padding:6px"><div>Elemento normal</div><div style="background:'+s.acento+';color:'+s.sobre+';border-radius:4px;padding:0 4px">Elemento elegido</div><div style="color:'+s.inactivo+'">Texto inactivo</div><div style="color:'+s.enlace+';text-decoration:underline">Un enlace</div></div><div style="display:flex;gap:4px">'+q.est.map(function(e){return '<span style="flex:1;height:8px;border-radius:2px;background:'+e[1].hex+'"></span>'}).join('')+'</div></div>'}).join('')+'</div>';}
+  if(id==='iconos'){return '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px">'+[['ti-folder','Documentos'],['ti-folder','qillqa'],['ti-folder-open','lliphi'],['ti-folder','Descargas']].map(function(x){return '<span style="display:grid;justify-items:center;gap:2px"><i class="ti '+x[0]+'" style="font-size:34px;color:'+S.acento+'"></i>'+x[1]+'</span>'}).join('')+'</div><div class="suave">Papirus con las carpetas del acento de Lliphi; los cursores, de terceros, se instalan con instalar.py dependencias (sin root).</div>';}
+  return '<div class="suave">Cada destino lleva su propio formato; la vista previa general es el escritorio de la mesa.</div>';}
+function diff(par){var p=paleta(variante),rgb=function(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)}).join(',')};
+  var k=/konsole|alacritty|kitty/.test(par.ruta)?['[Background]','Color=','[Foreground]','Color=','[Color1]','Color=']:/aurorae|desktoptheme|look-and-feel/.test(par.ruta)?['[Colors:Window]','DecorationFocus=','[Colors:Window]','ForegroundNormal=','[Colors:Window]','BackgroundNormal=']:['[Colors:Selection]','BackgroundNormal=','[Colors:Selection]','ForegroundNormal=','[Colors:View]','DecorationFocus='];
+  var t=/konsole|alacritty|kitty/.test(par.ruta)?[p.tf,p.tt,p.ansi[1]]:[p.s.acento,p.s.sobre,p.s.foco];
+  var g=[[k[0],''],[k[1],t[0]],[k[2],''],[k[3],t[1]],[k[4],''],[k[5],t[2]]].filter(function(x,i){return !(i>1&&!x[1]&&x[0]===k[0])});
+  var inst=par.e==='igual'?g:g.map(function(x){return x[1]&&x[1]!==t[1]?[x[0],'#d0393b',1]:x});
+  var fila=function(x,cl,marca){return '<div class="l'+(marca?' '+cl:'')+'">'+(x[1]?'<span class="sw" style="background:'+x[1]+'"></span>'+x[0]+rgb(x[1]):x[0])+'</div>'};
+  return '<div class="diff"><div><div class="cab">Instalado · '+par.ruta+'</div>'+inst.map(function(x){return fila(x,'menos',x[2])}).join('')+'</div><div><div class="cab">Generado · '+par.gen+'</div>'+g.map(function(x,i){return fila(x,'mas',inst[i][2])}).join('')+'</div></div>';}
+function pintarArea(id){var a=AREAS.filter(function(x){return x.id===id})[0];if(!a)return;
+  if(!DSEL||a.d.indexOf(DSEL)<0){DSEL=a.d[0]||null;FSEL=0}
+  var h='<div class="cab-area"><i class="ti '+a.i+'"></i><div><h2>'+a.t+'</h2><p>'+a.q+'</p></div></div><div class="marco"><h4>Vista previa <small>Lliphi '+(variante==='claro'?'Claro':'Oscuro')+' · cambia con la variante de la cabecera</small></h4>'+vistaPrevia(id)+'</div>';
+  if(a.d.length){var x=DEST[DSEL];
+    h+='<div><h4>Destinos <small>Ctrl+I instala el elegido · Ctrl+B lo genera</small></h4><div class="tarjetas">'+a.d.map(function(d){var y=DEST[d];
+      return '<button class="tarjeta'+(d===DSEL?' sel':'')+'" data-d="'+d+'"><span class="fila"><span class="pt '+y.g+'"></span><b>'+y.n+'</b><span class="suave">'+TXT[y.g]+'</span></span><span class="suave">'+d+' · '+y.f+' · '+y.c+(y.pk?' · pide pkexec':'')+'</span>'+(y.m?'<span class="suave" style="color:var(--neu)">'+y.m+'</span>':'<span class="suave">construido el 19 nov, 12:04 · instalado</span>')+'</button>'}).join('')+'</div></div>';
+    var ps=pares(DSEL);
+    h+='<div class="marco"><h4>'+x.n+': lo instalado frente a lo generado <small>'+ps.length+' archivo'+(ps.length===1?'':'s')+'</small></h4>';
+    if(ps.length){FSEL=Math.min(FSEL,ps.length-1);h+='<div class="archivos">'+ps.map(function(y,i){return '<button data-f="'+i+'" class="'+(i===FSEL?'sel':'')+'"><span class="pt '+y.e+'"></span><span class="mono">'+y.ruta+'</span><span class="est">'+TEXTO_PAR[y.e]+'</span></button>'}).join('')+'</div>';
+      var par=ps[FSEL];
+      if(par.e==='ajeno')h+='<div class="aviso" style="--c:var(--neg);margin-top:10px">Ocupa la ruta un archivo que Lliphi no instaló: el instalador no lo toca y la instalación queda bloqueada hasta que lo mueva o lo borre usted.<span class="acc"><button class="b marco" data-orden="dolphin"><i class="ti ti-folder-open"></i>Mostrar en Dolphin</button></span></div>';
+      else h+='<div style="margin-top:10px">'+diff(par)+'</div>';}
+    else h+='<p class="suave">'+(x.pk?'Se instala con pkexec desde la terminal: python3 herramientas/instalar.py '+DSEL+' --aplicar':'Es un componente del tema global o de terceros: no instala archivos propios aquí.')+'</p>';
+    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="b marco" data-op="generar"><i class="ti ti-hammer"></i>Generar <kbd>Ctrl+B</kbd></button><button class="b prim" data-op="instalar"'+(x.pk?' disabled':'')+'><i class="ti ti-download"></i>Instalar <kbd>Ctrl+I</kbd></button><button class="b" data-op="desinstalar"'+(ps.length?'':' disabled')+'><i class="ti ti-trash"></i>Desinstalar…</button></div></div>';}
+  var s=$('s-area');s.innerHTML=h;
+  s.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){DSEL=b.dataset.d;FSEL=0;pintarArea(id)}});
+  s.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){FSEL=+b.dataset.f;pintarArea(id)}});
+  s.querySelectorAll('[data-op]').forEach(function(b){b.onclick=function(){var o=b.dataset.op;if(o==='generar'&&DEST[DSEL].g==='al-dia')DEST[DSEL].g='desfasado';pantalla('pasos',{op:o,d:DSEL})}});
+  ordenes(s);}
+
+/* ---------- Los seis pasos ---------- */
+var PASO=0, OP={op:'instalar',d:'decoracion'}, conAjeno=false, ejecutado=false;
+var NOMBRES=['Plan','Afectados','Conflictos','Ejecutar','Verificar','Informe'];
+var ESTOP={instalar:['instalación','var(--info)','ti-download'],generar:['escritura','var(--neu)','ti-pencil'],desinstalar:['eliminación','var(--neg)','ti-trash']};
+function plan(){var o=OP.op,d=OP.d||'decoracion';
+  if(o==='generar'){var p=pendientes();if(!p.length)p=[d];return {orden:'python3 herramientas/generar.py --modulos '+p.join(',')+' --aplicar',que:'Reconstruye '+p.length+' módulo'+(p.length>1?'s':'')+' desde tokens.json y sus ajustes, valida la estructura KDE y deja generado/ igual a una construcción nueva.',
+    filas:p.reduce(function(acc,k){return acc.concat((DEST[k].r.length?DEST[k].r:[k]).map(function(r){return ['generado/'+k+'/'+r.split('/').pop(),'regenerar']}))},[])}}
+  var r=DEST[d].r.length?DEST[d].r:['plasma/look-and-feel/org.lliphi.oscuro'];
+  if(o==='desinstalar')return {orden:'python3 herramientas/instalar.py desinstalar --modulos '+d+' --aplicar',que:'Retira lo que Lliphi instaló de '+DEST[d].n.toLowerCase()+' según instalado.json; lo ajeno no se toca.',filas:r.map(function(x){return ['~/.local/share/'+x,'retirar']})};
+  return {orden:'python3 herramientas/instalar.py --modulos '+d+' --aplicar',que:'Copia lo generado de '+DEST[d].n.toLowerCase()+' a $XDG_DATA_HOME; antes respalda la configuración que cambia Plasma con su SHA-256 y deja un UNDO.sh.',
+    filas:r.map(function(x,i){return ['~/.local/share/'+x+(d==='decoracion'?'/decoration.svg':''),i===0?'reemplazar':'igual']}).concat(d==='decoracion'?[['~/.local/share/aurorae/themes/Lliphi/Lliphirc','crear'],['~/.config/kwinrc','respaldar']]:[])};}
+var ICO={crear:['ti-plus','var(--pos)'],reemplazar:['ti-replace','var(--neu)'],igual:['ti-equal','var(--n5)'],retirar:['ti-minus','var(--neg)'],regenerar:['ti-refresh','var(--info)'],respaldar:['ti-archive','var(--n6)']};
+function pintarPasos(){var pl=plan(),e=ESTOP[OP.op],bloq=conAjeno&&OP.op==='instalar';
+  var t=OP.op==='generar'?'Generar lo que cambió':(OP.op==='instalar'?'Instalar':'Desinstalar')+' · '+DEST[OP.d||'decoracion'].n;
+  var h='<div class="cab-area"><i class="ti '+e[2]+'"></i><div><h2>'+t+'</h2><p>Nada se escribe hasta el paso 4, y solo tras confirmar. <span class="estado-op" style="--c:'+e[1]+'"><span class="pt"></span>'+e[0]+'</span></p></div></div>';
+  h+='<div class="pasos" role="list">'+NOMBRES.map(function(n,i){var hecho=i<PASO&&(i<3||ejecutado);return '<button role="listitem" data-paso="'+i+'"'+(i===PASO?' aria-current="step"':'')+' class="'+(hecho?'hecho':'')+'"'+((i>3&&!ejecutado)?' disabled':'')+'><b>'+(hecho?'✓':i+1)+'</b>'+n+'</button>'}).join('')+'</div>';
+  h+='<div class="marco">';
+  if(PASO===0)h+='<h4>La orden exacta</h4><div class="orden"><code>'+pl.orden+'</code><button class="b" data-copiar="1" aria-label="Copiar la orden"><i class="ti ti-copy"></i></button></div><p>'+pl.que+'</p><div class="suave">El plan lo calcula el núcleo de Lliphi (herramientas/nucleo/instalacion.py): lo mismo que decidirá instalar.py, no una imitación.</div>';
+  if(PASO===1)h+='<h4>Afectados <small>'+pl.filas.length+' rutas</small></h4><div class="tabla">'+pl.filas.map(function(f){var c=ICO[f[1]];return '<div><span class="mono">'+f[0]+'</span><span class="accion" style="color:'+c[1]+'"><i class="ti '+c[0]+'"></i>'+f[1]+'</span></div>'}).join('')+'</div>';
+  if(PASO===2){h+='<h4>Conflictos <small>'+(bloq?'1 bloquea':'ninguno bloquea')+'</small></h4>';
+    if(bloq)h+='<div class="aviso" style="--c:var(--neg)"><span><b>Bloquea:</b> <span class="mono">~/.local/share/aurorae/themes/Lliphi/decoration.svg</span> es ajeno (no figura en instalado.json). El instalador no lo reemplaza; muévalo o bórrelo y vuelva a preparar el plan.</span></div>';
+    h+='<div class="aviso" style="--c:var(--neu)"><span><b>Avisa:</b> la base <span class="mono">~/.config/kwinrc</span> no tiene la sección [org.kde.kdecoration2]; se crea al aplicar el tema.</span></div><label class="opcion" style="margin-top:8px"><input type="checkbox" id="c-ajeno"'+(conAjeno?' checked':'')+'><span>Ver el plan con un archivo ajeno en la ruta (una máquina con otro tema puesto a mano)</span></label>';}
+  if(PASO===3){h+='<h4>Ejecutar</h4>'+(bloq?'<div class="aviso" style="--c:var(--neg)">Con un conflicto que bloquea no se ejecuta.</div>':'<p>Corre la orden con el respaldo y el UNDO.sh del instalador. La salida íntegra aparece en el panel inferior (F4).</p>')+
+    '<button class="b prim" id="b-ejecutar"'+(bloq||ejecutado?' disabled':'')+'><i class="ti ti-player-play"></i>Ejecutar… <kbd>Ctrl+Intro</kbd></button>'+(ejecutado?'<p class="suave" style="color:var(--pos)">Ejecutado a las 12:26 · salió 0.</p>':'');}
+  if(PASO===4)h+='<h4>Verificar <small>aparte del éxito de la orden</small></h4><div class="tabla">'+pl.filas.map(function(f){return '<div><span class="mono">'+f[0]+'</span><span class="accion" style="color:var(--pos)"><i class="ti ti-circle-check"></i>'+(f[1]==='retirar'?'retirado':f[1]==='respaldar'?'respaldo verificado':'SHA-256 = generado')+'</span></div>'}).join('')+'</div>';
+  if(PASO===5)h+='<h4>Informe <small>~/.cache/lliphi-studio/informes/2026-11-19-1226-'+OP.op+'.md</small></h4><div class="informe"># '+t+'\n\n- Orden: `'+pl.orden+'`\n- Estado de operación: '+e[0]+'\n- Rutas: '+pl.filas.length+' · verificadas: '+pl.filas.length+(OP.op!=='generar'?'\n- Respaldo: ~/.local/state/lliphi/respaldos/2026-11-19-1226/ (UNDO.sh)':'')+'\n- Resultado: salió 0; '+(OP.op==='generar'?'generado/ coincide con una construcción nueva.':'lo instalado coincide con generado/.')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b marco" data-copiar="1"><i class="ti ti-copy"></i>Copiar el informe</button><button class="b" id="b-terminar">Volver a la mesa</button></div>';
+  h+='</div><div style="display:flex;gap:6px;justify-content:space-between"><button class="b marco" id="b-ant"'+(PASO?'':' disabled')+'><i class="ti ti-chevron-left"></i>Anterior</button><button class="b marco" id="b-sig"'+((PASO===3&&!ejecutado)||PASO===5?' disabled':'')+'>Siguiente<i class="ti ti-chevron-right"></i></button></div>';
+  var s=$('s-pasos');s.innerHTML=h;
+  s.querySelectorAll('[data-paso]').forEach(function(b){b.onclick=function(){PASO=+b.dataset.paso;pintarPasos()}});
+  $('b-ant').onclick=function(){PASO=Math.max(0,PASO-1);pintarPasos()};$('b-sig').onclick=function(){PASO=Math.min(5,PASO+1);pintarPasos()};
+  if($('c-ajeno'))$('c-ajeno').onchange=function(){conAjeno=this.checked;pintarPasos()};
+  if($('b-ejecutar'))$('b-ejecutar').onclick=function(){dialogoEjecutar()};
+  if($('b-terminar'))$('b-terminar').onclick=function(){pantalla('mesa')};
+  ordenes(s);}
+
+/* ---------- Diálogos ---------- */
+function dialogo(html,alAbrir){$('dialogo').innerHTML=html;$('capa').hidden=false;$('dialogo').querySelectorAll('[data-cerrar]').forEach(function(b){b.onclick=cerrar});if(alAbrir)alAbrir();var f=$('dialogo').querySelector('input[type=text],input:not([type]),.pie .b.prim');if(f)f.focus();}
+function cerrar(){$('capa').hidden=true}
+$('capa').onclick=function(e){if(e.target===this)cerrar()};
+function dialogoEjecutar(){var pl=plan(),e=ESTOP[OP.op],n={};pl.filas.forEach(function(f){n[f[1]]=(n[f[1]]||0)+1});
+  dialogo('<div class="cab"><span>¿Ejecutar el plan?</span><span class="estado-op" style="--c:'+e[1]+'"><span class="pt"></span>'+e[0]+'</span></div><div class="cuerpo-d"><p style="margin:0">'+Object.keys(n).map(function(k){return n[k]+' '+k}).join(' · ')+'.</p>'+
+    (OP.op!=='generar'?'<p style="margin:0">Antes se guarda un respaldo con su SHA-256 en <span class="mono">~/.local/state/lliphi/respaldos/2026-11-19-1226/</span> con un <span class="mono">UNDO.sh</span> que lo devuelve byte a byte.</p>':'<p style="margin:0">Reescribe generado/; lo versionado se compara después con una construcción nueva.</p>')+
+    '<div class="orden"><code>'+pl.orden+'</code></div></div><div class="pie"><button class="b marco" data-cerrar>Cancelar</button><button class="b prim" id="b-si">'+(OP.op==='instalar'?'Instalar':OP.op==='generar'?'Generar':'Desinstalar')+'</button></div>',
+    function(){$('b-si').onclick=function(){cerrar();ejecutado=true;
+      if(OP.op==='generar')pendientes().forEach(function(k){DEST[k].g='al-dia'});else if(OP.op==='instalar'&&DEST[OP.d].g==='desfasado')DEST[OP.d].g='al-dia';
+      abrirSalida(['<span class="p">$ '+pl.orden+'</span>'].concat(pl.filas.map(function(f){return '<span class="ok">'+f[1]+'</span> '+f[0]})).concat(['<span class="ok">✓ salió 0</span> · '+pl.filas.length+' rutas · 1,2 s']));
+      PASO=4;pintarPasos();pintarDestinos();avisar('Terminó: '+e[0]+' · '+pl.filas.length+' rutas')}});}
+function dialogoPaleta(){var nDes=Object.keys(DEST).filter(function(k){return !DEST[k].pk&&k!=='iconos-cursores'}).length;
+  dialogo('<div class="cab"><span>Aplicar la orden elegida</span><span class="estado-op" style="--c:var(--neu)"><span class="pt"></span>escritura</span></div><div class="cuerpo-d"><p style="margin:0">«Paleta: los tokens desde los ajustes» reescribe <span class="mono">tokens/tokens.json</span> con el acento '+AJ.acento[variante]+' ('+paleta(variante).ac.hex+') y los neutros a '+AJ.matiz+'°. Después, '+nDes+' destinos quedan desfasados hasta generar.</p><div class="orden"><code>python3 modulos/esquema/paleta.py --aplicar</code></div></div><div class="pie"><button class="b marco" data-cerrar>Cancelar</button><button class="b prim" id="b-si">Aplicar</button></div>',
+  function(){$('b-si').onclick=function(){cerrar();aplicados=JSON.stringify(AJ)+'|'+cromaN;Object.keys(DEST).forEach(function(k){if(!DEST[k].pk&&k!=='iconos-cursores')DEST[k].g='desfasado'});
+    mostrarValores();pintarDestinos();abrirSalida(['<span class="p">$ python3 modulos/esquema/paleta.py --aplicar</span>','<span class="ok">escrito</span> tokens/tokens.json','<span class="ad">tokens.json cambió:</span> la mesa se repinta y '+pendientes().length+' destinos quedan desfasados']);avisar('tokens.json reescrito')}});}
+var ORDENES=[['Generar lo que cambió','F5',function(){if(pendientes().length)pantalla('pasos',{op:'generar'});else avisar('Todo al día: no hay nada que generar')}],['Verificar lo generado','Ctrl+T',function(){orden('verificar')}],['Comprobar la instalación','Ctrl+Mayús+T',function(){orden('comprobar')}],
+  ['Paleta: los tokens desde los ajustes','',function(){pantalla('ajustes')}],['Arrancar la sesión de prueba…','',function(){pantalla('sesion')}],['Respaldos y volver atrás…','',function(){pantalla('respaldos')}],['Mesa de diseño','Ctrl+0',function(){pantalla('mesa')}]]
+  .concat(AREAS.map(function(a,i){return ['Área: '+a.t,'Ctrl+'+(i+1),function(){irArea(a.id)}]}))
+  .concat(Object.keys(DEST).map(function(k){return ['Destino: '+DEST[k].n,k,function(){var a=AREAS.filter(function(x){return x.d.indexOf(k)>=0})[0];DSEL=k;FSEL=0;irArea(a.id,true)}]}));
+function dialogoOrdenes(){dialogo('<div class="cab"><span>Órdenes</span><span class="suave">Esc</span></div><div class="cuerpo-d"><input class="campo-t" id="pal-q" placeholder="Una orden, un área o «Destino: …»" aria-label="Buscar una orden"><div class="lista-paleta" id="pal-l"></div></div>',function(){
+  var sel=0,filtradas=[];function pintar(){var q=$('pal-q').value.toLowerCase();filtradas=ORDENES.filter(function(o){return (o[0]+' '+o[1]).toLowerCase().indexOf(q)>=0});sel=Math.min(sel,Math.max(0,filtradas.length-1));
+    $('pal-l').innerHTML=filtradas.length?filtradas.map(function(o,i){return '<button data-i="'+i+'" class="'+(i===sel?'on':'')+'"><span>'+o[0]+'</span><small>'+o[1]+'</small></button>'}).join(''):'<div class="suave">Ninguna orden coincide.</div>';
+    $('pal-l').querySelectorAll('button').forEach(function(b){b.onclick=function(){cerrar();filtradas[+b.dataset.i][2]()}})}
+  $('pal-q').oninput=function(){sel=0;pintar()};
+  $('pal-q').onkeydown=function(e){if(e.key==='ArrowDown'){sel=Math.min(sel+1,filtradas.length-1);pintar();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);pintar();e.preventDefault()}else if(e.key==='Enter'&&filtradas[sel]){cerrar();filtradas[sel][2]()}};pintar();});}
+var RESP=[['2026-11-19-1226','decoración · 3 archivos · 41 KB','hoy, 12:26'],['2026-11-18-2210','todo · 11 archivos · 186 KB','ayer, 22:10'],['2026-11-16-0948','esquema y konsole · 4 archivos · 22 KB','16 nov, 09:48'],['2026-11-12-1731','todo · 11 archivos · 179 KB','12 nov, 17:31']];
+function dialogoRespaldos(i){i=i||0;dialogo('<div class="cab"><span>Respaldos y volver atrás</span><button class="b" data-cerrar aria-label="Cerrar"><i class="ti ti-x"></i></button></div><div class="cuerpo-d"><div class="suave mono">~/.local/state/lliphi/respaldos/</div><div class="resp">'+
+  RESP.map(function(r,j){return '<button data-r="'+j+'" class="'+(j===i?'sel':'')+'"><b>'+r[0]+'</b><span class="suave">'+r[2]+'</span><span class="suave">'+r[1]+' · SHA-256 verificada · UNDO.sh</span></button>'}).join('')+'</div>'+
+  '<div class="marco"><h4>Lo que vuelve <small>'+RESP[i][0]+'</small></h4><div class="tabla"><div><span class="mono">~/.config/kwinrc</span><span class="accion"><i class="ti ti-arrow-back-up"></i>restaurar</span></div><div><span class="mono">~/.config/kdeglobals</span><span class="accion"><i class="ti ti-arrow-back-up"></i>restaurar</span></div><div><span class="mono">~/.local/share/aurorae/themes/Lliphi</span><span class="accion" style="color:var(--neg)"><i class="ti ti-minus"></i>desinstalar</span></div></div></div></div>'+
+  '<div class="pie"><button class="b marco" data-orden="dolphin"><i class="ti ti-folder-open"></i>Abrir la carpeta</button><button class="b prim" id="b-volver-r"><i class="ti ti-arrow-back-up"></i>Volver a este respaldo…</button></div>',function(){
+  $('dialogo').querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){dialogoRespaldos(+b.dataset.r)}});ordenes($('dialogo'));
+  $('b-volver-r').onclick=function(){dialogo('<div class="cab"><span>¿Volver al respaldo '+RESP[i][0]+'?</span><span class="estado-op" style="--c:var(--neg)"><span class="pt"></span>eliminación</span></div><div class="cuerpo-d"><p style="margin:0">Corre <span class="mono">UNDO.sh</span>: restaura 2 archivos byte a byte y desinstala lo que Lliphi puso después. Antes respalda el estado de ahora, así que también se puede deshacer.</p><div class="orden"><code>bash ~/.local/state/lliphi/respaldos/'+RESP[i][0]+'/UNDO.sh</code></div></div><div class="pie"><button class="b marco" data-cerrar>Cancelar</button><button class="b prim" id="b-si">Volver atrás</button></div>',function(){$('b-si').onclick=function(){cerrar();abrirSalida(['<span class="p">$ bash ~/.local/state/lliphi/respaldos/'+RESP[i][0]+'/UNDO.sh</span>','<span class="ok">restaurado</span> ~/.config/kwinrc (SHA-256 coincide)','<span class="ok">restaurado</span> ~/.config/kdeglobals','<span class="ok">retirado</span> ~/.local/share/aurorae/themes/Lliphi']);avisar('Vuelto al respaldo '+RESP[i][0])}})};});}
+var SESION=false;
+function dialogoSesion(){if(SESION)return panelSesion();dialogo('<div class="cab"><span>Arrancar la sesión de prueba</span><span class="estado-op" style="--c:var(--info)"><span class="pt"></span>escritura en la caché</span></div><div class="cuerpo-d"><p style="margin:0">Arranca un Plasma anidado (kwin_wayland bajo dbus-run-session, env -i) con su propio HOME en <span class="mono">~/.cache/lliphi/sesiones/2026-11-19-1230/casa</span>. Nada arranca en el systemd de la sesión real. Las sesiones ya pesan <b>1,8 GB</b>.</p>'+
+  '<div class="dos-c"><div class="ctl"><label>Variante</label><span class="segm" id="ses-var"><button aria-pressed="true">Oscuro</button><button aria-pressed="false">Claro</button></span></div><div class="ctl"><label for="ses-tam">Tamaño</label><select id="ses-tam"><option value="1600 900">1600 × 900</option><option value="1920 1080">1920 × 1080</option><option value="1280 800">1280 × 800</option></select></div></div>'+
+  '<label class="opcion"><input type="checkbox" id="ses-ap" checked><span>Aplicar Lliphi dentro al arrancar (--aplicar)</span></label><label class="opcion"><input type="checkbox" id="ses-di"><span>Con la disposición del escritorio (--disposicion)</span></label><label class="opcion"><input type="checkbox" id="ses-vi"><span>Sin mostrarse, para capturas (--virtual)</span></label>'+
+  '<div class="orden"><code id="ses-orden"></code></div></div><div class="pie"><button class="b marco" data-cerrar>Cancelar</button><button class="b prim" id="b-si"><i class="ti ti-player-play"></i>Arrancar</button></div>',
+  function(){var vr='oscuro';function ord(){var t=$('ses-tam').value.split(' ');$('ses-orden').textContent='python3 herramientas/sesion.py arrancar --variante '+vr+($('ses-di').checked?' --disposicion':'')+($('ses-vi').checked?' --virtual':'')+' --ancho '+t[0]+' --alto '+t[1]+($('ses-ap').checked?' --aplicar':'')}
+    $('ses-var').querySelectorAll('button').forEach(function(b){b.onclick=function(){$('ses-var').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});vr=b.textContent.toLowerCase();ord()}});
+    ['ses-tam','ses-ap','ses-di','ses-vi'].forEach(function(id){$(id).onchange=ord});ord();
+    $('b-si').onclick=function(){SESION=true;abrirSalida(['<span class="p">$ '+$('ses-orden').textContent+'</span>','<span class="t">HOME de prueba: ~/.cache/lliphi/sesiones/2026-11-19-1230/casa</span>','<span class="ok">kwin_wayland</span> anidado en wayland-lliphi-1 · plasmashell PID 48211','<span class="ok">instalado</span> Lliphi en el HOME de prueba · tema global '+vr+' aplicado','<span class="t">LockedHint de la sesión real: no (igual que antes)</span>']);panelSesion()}});}
+function panelSesion(){dialogo('<div class="cab"><span>La sesión de prueba</span><span class="estado-op" style="--c:var(--pos)"><span class="pt"></span>en marcha · 3 min</span></div><div class="cuerpo-d"><div class="tabla"><div><span>plasmashell</span><span class="mono">PID 48211</span></div><div><span>HOME</span><span class="mono">…/2026-11-19-1230/casa</span></div><div><span>LockedHint de la sesión real</span><span class="accion" style="color:var(--pos)"><i class="ti ti-check"></i>no</span></div></div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b marco" id="ses-cap"><i class="ti ti-camera"></i>Capturar</button><button class="b marco" id="ses-rec"><i class="ti ti-refresh"></i>Recargar Lliphi</button><button class="b marco" id="ses-est"><i class="ti ti-info-circle"></i>Estado</button></div><div class="suave">Toda orden corre con el entorno del plasmashell de prueba y se niega si su HOME no es el de la sesión.</div></div>'+
+  '<div class="pie"><button class="b marco" data-cerrar>Seguir en la mesa</button><button class="b prim" id="b-si"><i class="ti ti-player-stop"></i>Cerrar la sesión</button></div>',function(){
+  $('ses-cap').onclick=function(){abrirSalida(['<span class="p">$ python3 herramientas/sesion.py capturar</span>','<span class="ok">captura</span> ~/.cache/lliphi/sesiones/2026-11-19-1230/captura-1.png']);avisar('Captura guardada')};
+  $('ses-rec').onclick=function(){abrirSalida(['<span class="p">$ python3 herramientas/sesion.py recargar</span>','<span class="ok">reinstalado</span> en el HOME de prueba · plasmashell recargado'])};
+  $('ses-est').onclick=function(){abrirSalida(['<span class="p">$ python3 herramientas/sesion.py estado</span>','sesión 2026-11-19-1230 · en marcha · 412 MB'])};
+  $('b-si').onclick=function(){SESION=false;cerrar();abrirSalida(['<span class="p">$ python3 herramientas/sesion.py cerrar</span>','<span class="ok">terminados</span> 14 procesos con el HOME de prueba (por PID)','<span class="t">LockedHint de la sesión real: no antes, no después</span>']);avisar('Sesión de prueba cerrada')}});}
+
+/* ---------- Órdenes simples, salida, avisos ---------- */
+function orden(n){var t={releer:['$ python3 herramientas/instalar.py estado --json','<span class="ok">leído</span> 30 módulos · instalado.json de hoy, 12:04'],
+  verificar:['$ python3 herramientas/generar.py verificar --json',pendientes().length?'<span class="ad">'+pendientes().length+' módulos difieren</span> de una construcción nueva':'<span class="ok">✓ 452 archivos al día</span>'],
+  comprobar:['$ python3 herramientas/instalar.py comprobar','<span class="ok">completo</span> · versión 0.3.0 · KDE reconoce los 2 esquemas, los 2 temas globales y las 2 decoraciones'],
+  dolphin:['$ dolphin --select ~/.local/state/lliphi/respaldos/','<span class="t">abierto en Dolphin</span>']}[n];
+  if(!t)return;abrirSalida(['<span class="p">'+t[0]+'</span>',t[1]]);if(n==='verificar')$('e-verif').textContent='verificado a las 12:27';}
+function ordenes(nodo){nodo.querySelectorAll('[data-orden]').forEach(function(b){b.onclick=function(){orden(b.dataset.orden)}});
+  nodo.querySelectorAll('[data-copiar]').forEach(function(b){b.onclick=function(){avisar('Copiado al portapapeles')}});}
+ordenes(document.querySelector('.barra'));
+function abrirSalida(lineas){var s=$('salida');s.hidden=false;s.innerHTML=lineas.join('\n');}
+$('b-salida').onclick=function(){$('salida').hidden=!$('salida').hidden;if(!$('salida').innerHTML)$('salida').innerHTML='<span class="t">La salida íntegra de las órdenes y el registro aparecen aquí.</span>'};
+var tAviso;function avisar(t){$('aviso').textContent=t;clearTimeout(tAviso);tAviso=setTimeout(function(){$('aviso').textContent=''},6000)}
+
+/* ---------- Menús ---------- */
+var MENUS={ver:[['Lliphi Claro','',function(){ponerVariante('claro')}],['Lliphi Oscuro','',function(){ponerVariante('oscuro')}],['Las dos variantes','',function(){ponerVariante('dos')}],null,['La salida','F4',function(){$('b-salida').click()}],['Órdenes…','Ctrl+K',function(){dialogoOrdenes()}]],
+  proyecto:[['Verificar','Ctrl+T',function(){orden('verificar')}],['Comprobar la instalación','Ctrl+Mayús+T',function(){orden('comprobar')}],['Paleta: los tokens desde los ajustes','',function(){pantalla('ajustes')}],null,['Generar todo','Ctrl+Mayús+B',function(){Object.keys(DEST).forEach(function(k){if(!DEST[k].pk&&DEST[k].g==='al-dia')DEST[k].g='desfasado'});pantalla('pasos',{op:'generar'})}],['Instalar todo','',function(){pantalla('pasos',{op:'instalar',d:'global'})}]],
+  herr:[['Arrancar la sesión de prueba…','',function(){pantalla('sesion')}],['La sesión de prueba…','',function(){SESION=true;pantalla('sesion')}],null,['Respaldos y volver atrás…','',function(){pantalla('respaldos')}],['Acceso directo en el menú','',function(){abrirSalida(['<span class="p">$ /usr/bin/python3 studio/main.py --instalar-lanzador -n</span>','<span class="t">simula: ~/.local/share/applications/lliphi-studio.desktop</span>'])}]]};
+var menuAbierto=null;
+document.querySelectorAll('#menu .abre').forEach(function(m){m.onclick=function(e){e.stopPropagation();var era=menuAbierto;cerrarMenu();if(era===m.dataset.m)return;
+  menuAbierto=m.dataset.m;m.classList.add('on');var d=document.createElement('div');d.className='desplegable';d.style.left=m.offsetLeft+'px';
+  MENUS[m.dataset.m].forEach(function(it){if(!it){d.appendChild(document.createElement('hr'));return}var s=document.createElement('span');s.innerHTML=it[0]+'<small>'+it[1]+'</small>';s.onclick=function(ev){ev.stopPropagation();cerrarMenu();it[2]()};d.appendChild(s)});
+  $('menu').appendChild(d);}});
+function cerrarMenu(){menuAbierto=null;var d=document.querySelector('.desplegable');if(d)d.remove();document.querySelectorAll('#menu .abre').forEach(function(x){x.classList.remove('on')})}
+document.addEventListener('click',function(){if(menuAbierto)cerrarMenu()});
+
+/* ---------- Pantallas ---------- */
+var pantallaActual='mesa';
+var AREAS_ID=AREAS.map(function(a){return a.id});
+function ponerVariante(x){vistaDos=x==='dos';if(!vistaDos)variante=x;document.querySelectorAll('#g-var button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===x)});leerControles();repintar();}
+document.querySelectorAll('#g-var button').forEach(function(b){b.onclick=function(){ponerVariante(b.dataset.v)}});
+function pestana(q){['rampas','ajustes','contraste'].forEach(function(n){$('q-'+n).classList.toggle('on',n===q)});document.querySelectorAll('.pestanas button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.q===q)})}
+document.querySelectorAll('.pestanas button').forEach(function(b){b.onclick=function(){pestana(b.dataset.q)}});
+function cabecera(icono,texto,enArea){$('donde').innerHTML='<i class="ti '+icono+'"></i><span>'+texto+'</span>';$('b-volver').hidden=!enArea;$('t-ventana').textContent=texto+' · Lliphi Studio';}
+function mostrar(sec){['mesa','area','pasos'].forEach(function(n){$('s-'+n).hidden=n!==sec})}
+function marcarPantalla(p){document.querySelectorAll('#g-pantalla button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)});try{history.replaceState(null,'','#'+p)}catch(e){}}
+function irArea(id,mantener){if(!mantener){DSEL=null;FSEL=0}AREA=id;var a=AREAS.filter(function(x){return x.id===id})[0];
+  cerrar();pantallaActual=id;marcarPantalla(id);mostrar('area');cabecera(a.i,a.t,true);pintarArea(id);pintarDestinos();celVista('maqueta');}
+function pantalla(p,op){cerrar();
+  if(AREAS_ID.indexOf(p)>=0){if(p==='plasma'){DSEL='decoracion';FSEL=0}irArea(p,p==='plasma');return}
+  pantallaActual=p;marcarPantalla(p);AREA=null;
+  if(p==='pasos'){OP=op||{op:'instalar',d:'decoracion'};if(!OP.d)OP.d='decoracion';PASO=0;ejecutado=false;conAjeno=false;mostrar('pasos');
+    cabecera(ESTOP[OP.op][2],OP.op==='generar'?'Generar lo que cambió':(OP.op==='instalar'?'Instalar ':'Desinstalar ')+OP.d,true);pintarPasos();pintarDestinos();celVista('pasos');return}
+  mostrar('mesa');cabecera('ti-color-swatch',p==='ajustes'?'Mesa de diseño · la paleta':'Mesa de diseño',false);pintarMesa();pintarDestinos();
+  if(p==='ajustes'){pestana('ajustes');celVista(v.classList.contains('celular')?'rampas':'maqueta')}else{if(p==='mesa')pestana('rampas');celVista('maqueta')}
+  if(p==='respaldos')dialogoRespaldos(0);if(p==='sesion')dialogoSesion();}
+$('b-volver').onclick=function(){pantalla('mesa')};
+$('b-paleta').onclick=function(){dialogoOrdenes()};
+document.querySelectorAll('#g-pantalla button').forEach(function(b){b.onclick=function(){pantalla(b.dataset.p)}});
+
+/* ---------- Marco, ancho y celular ---------- */
+function tema(t){raiz.setAttribute('data-theme',t);document.querySelectorAll('#g-tema button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===t)})}
+document.querySelectorAll('#g-tema button').forEach(function(b){b.onclick=function(){tema(b.dataset.t)}});
+function ancho(a){v.classList.toggle('celular',a==='celular');document.querySelectorAll('#g-ancho button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.a===a)});if(a==='celular'&&vistaDos)ponerVariante(variante);else repintar();}
+document.querySelectorAll('#g-ancho button').forEach(function(b){b.onclick=function(){ancho(b.dataset.a)}});
+function celVista(c){v.classList.toggle('cel-rampas',c==='rampas');v.classList.toggle('cel-destinos',c==='destinos');document.querySelectorAll('#abajo-cel button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===c)});}
+document.querySelectorAll('#abajo-cel button').forEach(function(b){b.onclick=function(){var c=b.dataset.c;
+  if(c==='pasos'){pantalla('pasos',{op:pendientes().length?'generar':'instalar',d:'decoracion'});return}
+  if(c==='maqueta'&&pantallaActual==='pasos')pantalla('mesa');celVista(c)}});
+
+/* ---------- Atajos ---------- */
+document.addEventListener('keydown',function(e){var k=e.key;
+  if(k==='Escape'){if(!$('capa').hidden)cerrar();else if(menuAbierto)cerrarMenu();else if(pantallaActual!=='mesa')pantalla('mesa');return}
+  if(!$('capa').hidden)return;
+  if((e.ctrlKey||e.metaKey)&&k.toLowerCase()==='k'){e.preventDefault();dialogoOrdenes()}
+  else if(k==='F4'){e.preventDefault();$('b-salida').click()}
+  else if(k==='F5'){e.preventDefault();if(!$('aviso-ajustes').hidden)simularPaleta();else if(pendientes().length)pantalla('pasos',{op:'generar'});else avisar('Todo al día')}
+  else if(k==='F6'){e.preventDefault();orden('releer')}
+  else if(e.ctrlKey&&/^[0-9]$/.test(k)){e.preventDefault();if(k==='0')pantalla('mesa');else if(AREAS[+k-1])irArea(AREAS[+k-1].id)}
+  else if(e.ctrlKey&&k==='Enter'&&pantallaActual==='pasos'&&PASO===3&&$('b-ejecutar')&&!$('b-ejecutar').disabled){e.preventDefault();dialogoEjecutar()}});
+
+/* ---------- Arranque ---------- */
+try{if(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)tema('dark')}catch(e){}
+var mq=window.matchMedia?matchMedia('(max-width: 760px)'):null;
+function porAncho(){if(mq)ancho(mq.matches?'celular':'escritorio')}
+if(mq){porAncho();if(mq.addEventListener)mq.addEventListener('change',porAncho);else mq.addListener(porAncho)}
+leerControles();pintarRampas();
+function porHash(){var h=(location.hash||'').slice(1),ok=['mesa','ajustes','pasos','respaldos','sesion'].concat(AREAS_ID);pantalla(ok.indexOf(h)>=0?h:'mesa')}
+porHash();window.addEventListener('hashchange',porHash);
+})();
 </script>
 </body>
 </html>
