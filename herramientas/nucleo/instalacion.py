@@ -339,8 +339,10 @@ def desinstalar(aplicar: bool) -> int:
         print(f"  {'retirado' if aplicar else 'SIM retirar'} {p}")
         if aplicar and p.exists():
             shutil.rmtree(p) if p.is_dir() else p.unlink()
-    ctx = Contexto(variante="oscuro", modulos=m["modulos"])
-    for f in ganchos("al_desinstalar", m["modulos"]):
+    # los externos no tienen archivos en el manifiesto, pero sí pueden dejar algo propio (el paquete MIME de los iconos)
+    con_ganchos = [*m["modulos"], *(x.id for x in registro.con("externas") if x.id not in m["modulos"])]
+    ctx = Contexto(variante="oscuro", modulos=con_ganchos)
+    for f in ganchos("al_desinstalar", con_ganchos):
         f(ctx, aplicar)
     respaldo = Path(m["respaldo"])
     print(f"  la configuración previa está en {respaldo} (UNDO.sh la restaura entera)")

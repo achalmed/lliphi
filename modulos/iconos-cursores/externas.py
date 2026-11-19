@@ -160,6 +160,121 @@ def con_margen(texto: str, tamano: int = 22, contenido: int = 16) -> str:
     return ET.tostring(raiz, encoding="unicode") + "\n"
 
 
+PALABRA_W = ("M5.03 8.07 6.6 12.9h.64l1.23-3.6 1.23 3.6h.64l1.57-4.83h-.78l-1.15 3.68-1.2-3.56h-.62l-1.2 3.56-1.15-3.68z")
+
+
+def hoja_word(texto: str, color: str) -> str | None:
+    """La hoja de documento de la base (Colloid `x-office-document`) en `color` y con una W en lugar de las líneas; None si
+    la base no tiene esa forma (otra versión de Colloid): entonces se queda el genérico."""
+    relleno = re.search(r'fill="(#[0-9a-fA-F]{3,6})"', texto)
+    lineas = re.search(r'<path fill="#fff" d="M[^"]*"[^>]*enable-background="new"/>', texto)
+    if not relleno or not lineas:
+        return None
+    texto = texto.replace(relleno.group(0), f'fill="{color}"', 1)
+    return texto.replace(lineas.group(0), f'<path fill="#fff" d="{PALABRA_W}"/>')
+
+
+def cierre_legible(texto: str, brazo: float = 0.42, grosor: float = 0.26) -> str | None:
+    """`dialog-close`/`window-close` de Colloid es un círculo `ColorScheme-NegativeText` con la X calada de 0,7 px: sobre
+    un botón rojo (el predeterminado o con foco en Kvantum) la X deja ver el mismo rojo y desaparece. Encima se traza una
+    X `ColorScheme-HighlightedText` (el texto sobre el acento) de `brazo` veces el radio a cada lado del centro y `grosor`
+    veces el radio de ancho: se ve en el botón rojo y, fuera de él, el icono sigue siendo el círculo rojo con su X.
+    None si el icono no tiene esa forma."""
+    raiz = ET.fromstring(texto)
+    caja = [float(x) for x in re.split(r"[\s,]+", raiz.get("viewBox", "").strip()) if x]
+    camino = next((p for p in raiz.iter(f"{{{SVG}}}path") if "ColorScheme-NegativeText" in (p.get("class") or "")), None)
+    radio = re.search(r"[Aa]\s*([0-9.]+)", camino.get("d", "")) if camino is not None else None
+    if len(caja) != 4 or radio is None:
+        return None
+    r = float(radio.group(1))
+    cx, cy, a = caja[0] + caja[2] / 2, caja[1] + caja[3] / 2, r * brazo
+    padre = next(p for p in raiz.iter() if camino in list(p))
+    x = ET.Element(f"{{{SVG}}}path", {"d": f"M{cx - a:g} {cy - a:g}L{cx + a:g} {cy + a:g}M{cx - a:g} {cy + a:g}L{cx + a:g} {cy - a:g}",
+                                      "class": "ColorScheme-HighlightedText",
+                                      "style": f"fill:none;stroke:currentColor;stroke-width:{r * grosor:g};stroke-linecap:round"})
+    padre.insert(list(padre).index(camino) + 1, x)
+    for estilo in raiz.iter(f"{{{SVG}}}style"):
+        if estilo.get("id") == "current-color-scheme" and "HighlightedText" not in (estilo.text or ""):
+            estilo.text = (estilo.text or "") + "  .ColorScheme-HighlightedText {\n        color:#fcfcfc;\n      }\n      "
+    return ET.tostring(raiz, encoding="unicode") + "\n"
+
+
+def _seccion(cfg: configparser.ConfigParser, d: str) -> list[str]:
+    return [f"[{d}]", *[f"{k}={v}" for k, v in cfg[d].items()], ""] if cfg.has_section(d) else []
+
+
+def _extras(origen: Path, raiz: Path, cfg: configparser.ConfigParser) -> list[str]:
+    """Lo que el superpuesto añade fuera de la bandeja (decisiones 4.38): iconos de tipos de archivo en
+    `mimetypes/scalable` y los de cierre legibles en cada carpeta de acciones de la base. Devuelve sus carpetas."""
+    hechas: dict[str, int] = {}
+    tipos, cierre = _AJUSTES.get("tipos", {}), _AJUSTES.get("cierre", {})
+    if tipos.get("activo") and (mime_base := origen / "mimetypes" / "scalable").is_dir():
+        nuevos = {f"{n}.svg": (mime_base / f"{n}.svg").resolve().read_text(encoding="utf-8")
+                  for n in tipos.get("copiar", []) if (mime_base / f"{n}.svg").exists()}
+        if (hoja := mime_base / "x-office-document.svg").exists() and (w := tipos.get("word")):
+            if (dibujo := hoja_word(hoja.resolve().read_text(encoding="utf-8"), w["color"])):
+                nuevos.update({f"{n}.svg": dibujo for n in w["nombres"]})
+        for nombre, svg in nuevos.items():
+            (raiz / "mimetypes" / "scalable").mkdir(parents=True, exist_ok=True)
+            (raiz / "mimetypes" / "scalable" / nombre).write_text(svg, encoding="utf-8")
+        if nuevos:
+            hechas["mimetypes/scalable"] = len(nuevos)
+    if cierre.get("activo"):
+        for d in cfg["Icon Theme"].get("Directories", "").split(","):
+            d = d.strip()
+            if not d.startswith("actions/") or not (origen / d).is_dir():
+                continue
+            for n in cierre.get("iconos", []):
+                if not (f := origen / d / f"{n}.svg").exists():
+                    continue
+                try:
+                    svg = cierre_legible(f.resolve().read_text(encoding="utf-8"), cierre.get("brazo", 0.42), cierre.get("grosor", 0.26))
+                except (ET.ParseError, OSError, ValueError):
+                    svg = None
+                if svg:
+                    (raiz / d).mkdir(parents=True, exist_ok=True)
+                    (raiz / d / f"{n}.svg").write_text(svg, encoding="utf-8")
+                    hechas[d] = hechas.get(d, 0) + 1
+    return list(hechas)
+
+
+def mime(aplicar: bool, silencio: bool = False) -> list[str]:
+    """Devuelve a PDF y Markdown su icono de tipo (decisiones 4.38): los paquetes `obsidian` y `marktext` de `/usr`
+    declaran `<icon name="x-office-document"/>` para ellos y todo documento salía con el mismo icono. Un paquete en
+    `$XDG_DATA_HOME/mime/packages/` manda sobre los del sistema. Devuelve las líneas de `UNDO.sh` que lo retiran."""
+    aj = _AJUSTES.get("tipos", {})
+    if not aj.get("activo") or not aj.get("mime"):
+        return []
+    carpeta = ICONOS.parent / "mime"
+    paquete = carpeta / "packages" / aj["paquete"]
+    tipos = "".join(f'  <mime-type type="{t}">\n    <icon name="{i}"/>\n  </mime-type>\n' for t, i in aj["mime"].items())
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- GENERADO por Lliphi (modulos/iconos-cursores, decisiones 4.38); '
+           'no editar -->\n<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">\n' + tipos + "</mime-info>\n")
+    if not silencio:
+        print(f"  {'tipos' if aplicar else 'SIM tipos'} de archivo con su icono ({', '.join(aj['mime'])}) → {paquete}")
+    if aplicar and (not paquete.exists() or paquete.read_text(encoding="utf-8") != xml):
+        paquete.parent.mkdir(parents=True, exist_ok=True)
+        paquete.write_text(xml, encoding="utf-8")
+        if shutil.which("update-mime-database"):
+            subprocess.run(["update-mime-database", str(carpeta)], capture_output=True)
+    return [f'rm -f "{paquete}" && update-mime-database "{carpeta}" 2>/dev/null && echo "retirados los iconos de tipo de Lliphi" || true']
+
+
+def quitar_mime(aplicar: bool) -> None:
+    aj = _AJUSTES.get("tipos", {})
+    if not aj.get("paquete"):
+        return
+    carpeta = ICONOS.parent / "mime"
+    paquete = carpeta / "packages" / aj["paquete"]
+    if not paquete.exists():
+        return
+    print(f"  {'retirado' if aplicar else 'SIM retirar'} {paquete}")
+    if aplicar:
+        paquete.unlink()
+        if shutil.which("update-mime-database"):
+            subprocess.run(["update-mime-database", str(carpeta)], capture_output=True)
+
+
 def _carpeta_tema(tema: str) -> Path | None:
     return next((d / tema for d in (ICONOS, HOME / ".icons", Path("/usr/share/icons")) if (d / tema / "index.theme").exists()), None)
 
@@ -205,11 +320,15 @@ def bandeja(aplicar: bool, silencio: bool = False) -> list[str]:
                     (raiz / d / f.name).write_text(con_margen(f.resolve().read_text(encoding="utf-8"), aj["tamano"], aj["contenido"]), encoding="utf-8")
                 except (ET.ParseError, OSError, ValueError):
                     fallos += 1      # se queda el de la base
+        extras = _extras(origen, raiz, cfg)      # tipos de archivo y botón de cierre (decisiones 4.38)
         kde = [f"{k}={v}" for k, v in cfg["Icon Theme"].items() if k not in ("Name", "Comment", "Inherits", "Directories", "ScaledDirectories", "Hidden", "Example")]
-        lineas = ["[Icon Theme]", f"Name={base} (Lliphi)", f"Comment={base} con los iconos simbólicos de la bandeja a la medida del resto (Lliphi)",
-                  f"Inherits={base},{cfg['Icon Theme'].get('Inherits', 'hicolor')}", *kde, f"Directories={','.join(directorios)}", "Hidden=false", ""]
+        lineas = ["[Icon Theme]", f"Name={base} (Lliphi)", f"Comment={base} con los iconos simbólicos de la bandeja a la medida del resto, "
+                  "un icono por tipo de documento y la X de cerrar legible (Lliphi)",
+                  f"Inherits={base},{cfg['Icon Theme'].get('Inherits', 'hicolor')}", *kde, f"Directories={','.join(directorios + extras)}", "Hidden=false", ""]
         for d in directorios:
             lineas += [f"[{d}]", f"Size={aj['tamano']}", f"Context={CONTEXTO.get(d.split('/')[0], 'Status')}", "Type=Fixed", ""]
+        for d in extras:
+            lineas += _seccion(cfg, d)
         (raiz / "index.theme").write_text("\n".join(lineas), encoding="utf-8")
         if shutil.which("gtk-update-icon-cache"):
             subprocess.run(["gtk-update-icon-cache", "-f", "-q", str(raiz)], capture_output=True)
@@ -266,7 +385,8 @@ def colloid() -> None:
 def instalar(aplicar: bool, opcionales: bool = False) -> None:
     ICONOS.mkdir(parents=True, exist_ok=True)
     colloid()
-    bandeja(aplicar)          # el superpuesto de la bandeja sobre Colloid (decisiones 4.35)
+    bandeja(aplicar)          # el superpuesto de la bandeja sobre Colloid (decisiones 4.35 y 4.38)
+    mime(aplicar)             # PDF y Markdown con su icono de tipo (decisiones 4.38)
     whitesur_cursores(aplicar)
     papirus(aplicar)          # la reserva (mejora 3, decisiones 4.7 y 4.22): Papirus y su superpuesto de carpetas rojas
     if opcionales:

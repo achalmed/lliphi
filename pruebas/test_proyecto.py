@@ -1259,6 +1259,36 @@ def test_iconos_bandeja_a_medida(tmp_path, monkeypatch):
     assert not (iconos / nombre).is_symlink() and (ajeno / "index.theme").exists()
 
 
+def test_iconos_tipos_y_cierre(tmp_path, monkeypatch):
+    """Decisiones 4.38: PDF y Markdown recuperan su icono de tipo por un paquete MIME del usuario (los de Obsidian y
+    MarkText les ponen x-office-document), Word tiene su hoja con W y la X de cerrar se traza en el texto sobre el acento,
+    para que se vea en un botón rojo."""
+    ext = registro.codigo("iconos-cursores", "externas")
+    circulo = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><defs><style type="text/css" id="current-color-scheme">'
+               '.ColorScheme-NegativeText { color:#da4453; }</style></defs><path style="fill:currentColor" '
+               'class="ColorScheme-NegativeText" d="M 8,2 A 6,6 0 0 0 2,8 6,6 0 0 0 8,14 Z M 5.7,5 8,7.3 Z"/></svg>')
+    nuevo = ET.fromstring(ext.cierre_legible(circulo))
+    caminos = nuevo.findall(".//{http://www.w3.org/2000/svg}path")
+    assert [p.get("class") for p in caminos] == ["ColorScheme-NegativeText", "ColorScheme-HighlightedText"]   # la X encima
+    assert "stroke-width:1.56" in caminos[1].get("style") and caminos[1].get("d").startswith("M5.48 5.48")
+    assert "ColorScheme-HighlightedText" in nuevo.find(".//{http://www.w3.org/2000/svg}style").text
+    assert ext.cierre_legible('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 0h16v16z"/></svg>') is None
+    hoja = ('<svg xmlns="http://www.w3.org/2000/svg"><path fill="#2196f3" d="M1 1h10v14H1z"/>'
+            '<path fill="#fff" d="M4.498 12.964v-.53h5.291z" enable-background="new"/></svg>')
+    word = ext.hoja_word(hoja, "#2b579a")
+    assert 'fill="#2b579a"' in word and ext.PALABRA_W in word and "4.498" not in word
+    assert ext.hoja_word("<svg/>", "#2b579a") is None                       # otra forma: se queda el genérico
+    monkeypatch.setattr(ext, "ICONOS", tmp_path / "icons")
+    deshacer = ext.mime(True, silencio=True)
+    paquete = tmp_path / "mime" / "packages" / ext._AJUSTES["tipos"]["paquete"]
+    tipos = {m.get("type"): m.find("{http://www.freedesktop.org/standards/shared-mime-info}icon").get("name")
+             for m in ET.parse(paquete).getroot()}
+    assert tipos == {"application/pdf": "application-pdf", "text/markdown": "text-markdown"}
+    assert deshacer and str(paquete) in deshacer[0]
+    ext.quitar_mime(True)
+    assert not paquete.exists()
+
+
 def test_variante_clara_validada():
     """Mejora 10 (decisiones 4.15–4.16): carpetas por variante sin tocar Papirus, fondo claro fijado y bloqueo oscuro."""
     for v, iconos in (("oscuro", "Colloid-Grey-Dark"), ("claro", "Colloid-Grey-Light")):   # decisiones 4.22

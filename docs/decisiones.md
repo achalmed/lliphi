@@ -206,6 +206,22 @@ Una entrada por decisión, con fecha, lo decidido y el motivo. Lo pendiente va a
   (carpetas azules, para el claro) y crea `Papirus-Dark-Lliphi`, un tema superpuesto que hereda de Papirus-Dark y solo declara
   enlaces a las variantes rojas de todo icono que acaba en una carpeta azul (lugares, `inode-directory`, `user-home`…). El
   oscuro usa ese superpuesto. Efecto secundario bueno: Home y Escritorio, que antes quedaban azules en el oscuro, ahora son rojos.
+- **4.38 (2026-11-19) Un icono por tipo de documento y la X de cerrar legible.** El autor vio en Dolphin los `.md`, `.pdf`
+  y `.docx` con el mismo icono azul, y en «Acerca de KDE» el botón «Close» rojo con su X roja. Causas medidas: (1) los
+  paquetes `obsidian` y `marktext` instalan en `/usr/share/mime/packages/` un `<icon name="x-office-document"/>` para
+  `application/pdf` y `text/markdown`, así que `QMimeDatabase` pedía el documento genérico y Colloid nunca llegaba a
+  dar su PDF ni su Markdown; (2) Colloid enlaza los tipos de Word (`msword`, `docx`) a `x-office-document`, el mismo
+  azul; (3) en Colloid, `application-pdf` de `apps/scalable` (qpdfview) gana al de `mimetypes/`; (4) `dialog-close` de
+  Colloid es un círculo `ColorScheme-NegativeText` con la X calada de 0,7 px, y en el botón predeterminado de Kvantum
+  (rojo de acento) la X dejaba ver el mismo rojo (1,1:1). Se decide, en `modulos/iconos-cursores` (`tipos` y `cierre`
+  de `ajustes.json`): un paquete MIME del usuario, `$XDG_DATA_HOME/mime/packages/lliphi-iconos.xml`, que devuelve a PDF
+  y Markdown su icono (manda sobre `/usr`; `UNDO.sh` y `desinstalar` lo retiran); y en el superpuesto `<tema>-Lliphi`
+  (4.35), una carpeta `mimetypes/scalable` con el PDF y el Markdown de la base y la hoja de la base en el azul de Word
+  (#2b579a) con una W, y en cada carpeta de acciones `dialog-close`/`window-close` con una X trazada en
+  `ColorScheme-HighlightedText` (el texto sobre el acento) encima del círculo: fuera del botón el icono sigue siendo el
+  de Colloid. Todo se construye en la máquina desde el Colloid instalado, sin redistribuirlo. Medido fuera de
+  pantalla con Kvantum y el esquema del oscuro: la X, #fcfcfc sobre el botón #e22529, 4,52:1 (antes 1,10:1); en
+  `~/Downloads/despacho`, PDF rojo, Word azul con W y Markdown blanco con M↓. `test_iconos_tipos_y_cierre` lo vigila.
 - **4.37 (2026-11-01) GTK con los neutros de los tokens, sobre Breeze y sin tema propio.** El autor pidió los temas de
   Lliphi para las aplicaciones GTK. Medido en su escritorio: GTK 3 y GTK 4 usan Breeze (el portal de KDE da
   `gtk-theme` Breeze; GSettings dice Adwaita, pero GTK en Plasma lo lee del portal) con los colores que `kde-gtk-config`

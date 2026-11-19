@@ -1,5 +1,5 @@
 {
-  "$description": "Ajustes de iconos y cursores (fuente; lo leen construir.py, aplicar.py y externas.py y lo edita Lliphi Studio). iconos: el tema de cada variante que nombra el tema global (decisión del autor, 2026-11-01: Colloid Grey, el Light con los iconos simbólicos oscuros para el claro y el Dark con los claros para el oscuro; vinceliuice/Colloid-icon-theme, GPL-3.0, no se redistribuye); reserva: el que se aplica si el de iconos no está instalado (Papirus y su superpuesto, que sí descarga instalar.py dependencias); cursores: el tema de cursores; superpuesto: el tema pequeño que hereda de su base y solo lleva sus carpetas en el color de Papirus elegido (folder-<color>-*); color_original: el color de carpetas de la versión publicada de Papirus. bandeja: un tema superpuesto a cada tema de iconos (<tema><sufijo>, que es el que nombra el tema global) que da a los iconos simbólicos de esos contextos una versión de «tamano» px con su dibujo de «contenido» px centrado, como los iconos de ese tamaño del tema: los simbólicos de Colloid llenan su lienzo de 16 y en la bandeja de 22 se veían más grandes que el resto (decisiones 4.35); solo se usa al pedir exactamente ese tamaño.",
+  "$description": "Ajustes de iconos y cursores (fuente; lo leen construir.py, aplicar.py y externas.py y lo edita Lliphi Studio). iconos: el tema de cada variante que nombra el tema global (decisión del autor, 2026-11-01: Colloid Grey, el Light con los iconos simbólicos oscuros para el claro y el Dark con los claros para el oscuro; vinceliuice/Colloid-icon-theme, GPL-3.0, no se redistribuye); reserva: el que se aplica si el de iconos no está instalado (Papirus y su superpuesto, que sí descarga instalar.py dependencias); cursores: el tema de cursores; superpuesto: el tema pequeño que hereda de su base y solo lleva sus carpetas en el color de Papirus elegido (folder-<color>-*); color_original: el color de carpetas de la versión publicada de Papirus. bandeja: un tema superpuesto a cada tema de iconos (<tema><sufijo>, que es el que nombra el tema global) que da a los iconos simbólicos de esos contextos una versión de «tamano» px con su dibujo de «contenido» px centrado, como los iconos de ese tamaño del tema: los simbólicos de Colloid llenan su lienzo de 16 y en la bandeja de 22 se veían más grandes que el resto (decisiones 4.35); solo se usa al pedir exactamente ese tamaño. tipos: lo que el superpuesto añade a los tipos de archivo (decisiones 4.38): «mime» devuelve a cada tipo su icono propio en $XDG_DATA_HOME/mime/packages (los paquetes de Obsidian y MarkText ponen x-office-document a PDF y Markdown); «copiar» trae a mimetypes/scalable del superpuesto el icono de tipo de la base (en Colloid, application-pdf de apps/ es el de qpdfview); «word» dibuja la hoja de la base en «color» con una W para los tipos de Word, que Colloid deja en el documento genérico. cierre: dialog-close y window-close con una X trazada en ColorScheme-HighlightedText sobre el círculo ColorScheme-NegativeText, de «brazo» veces el radio a cada lado y «grosor» veces el radio de ancho (el círculo de Colloid lleva la X calada y en un botón rojo no se veía).",
   "iconos": {
     "claro": "Colloid-Grey-Light",
     "oscuro": "Colloid-Grey-Dark"
@@ -26,5 +26,36 @@
     ],
     "tamano": 22,
     "contenido": 16
+  },
+  "tipos": {
+    "activo": true,
+    "paquete": "lliphi-iconos.xml",
+    "mime": {
+      "application/pdf": "application-pdf",
+      "text/markdown": "text-markdown"
+    },
+    "copiar": [
+      "application-pdf",
+      "text-markdown"
+    ],
+    "word": {
+      "color": "#2b579a",
+      "nombres": [
+        "application-msword",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application-vnd.openxmlformats-officedocument.wordprocessingml.template",
+        "application-vnd.ms-word.document.macroenabled.12",
+        "application-msword-template"
+      ]
+    }
+  },
+  "cierre": {
+    "activo": true,
+    "iconos": [
+      "dialog-close",
+      "window-close"
+    ],
+    "brazo": 0.42,
+    "grosor": 0.26
   }
 }

@@ -8,6 +8,11 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
 - **Kvantum sigue a la variante** (2026-11-18, decisiones 5.52): la vigilancia de `fondo-variante` pone `widgetStyle` en `kvantum` o `kvantum-dark` según el esquema, si Kvantum usa `Lliphi`, y avisa StyleChanged para las ventanas abiertas.
 
 ### Fixed
+- **Un icono por tipo de documento y la X de cerrar legible** (2026-11-19, decisiones 4.38): en Dolphin, PDF, Markdown
+  y Word ya no salen con el mismo documento azul (un paquete MIME del usuario anula el `x-office-document` que Obsidian
+  y MarkText ponen a PDF y Markdown, y el superpuesto `<tema>-Lliphi` trae el PDF y el Markdown de Colloid y una hoja de
+  Word con W); `dialog-close` y `window-close` llevan la X en el texto sobre el acento, legible en el botón rojo
+  (4,52:1; antes 1,10:1).
 - **La vigilancia de la variante vuelve a arrancar con la sesión** (2026-11-18, decisiones 5.52): el `Exec` del inicio automático ya no lleva `$`, que `systemd-xdg-autostart-generator` dejaba literal; usa `~`.
 
 ### Changed
