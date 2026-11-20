@@ -21,7 +21,7 @@ TextField {
             color: "transparent"
             radius: 100
             border.width: 2
-            border.color: "#e22529"
+            border.color: "#396ed6"
             visible: campo.activeFocus
         }
     }

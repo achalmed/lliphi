@@ -33,14 +33,14 @@ iconview:selected,
 menuitem:hover,
 menuitem:selected,
 popover list row:selected {
-  background-color: #e22529;
+  background-color: #396ed6;
   color: #fcfcfc;
 }
 progressbar trough progress, switch:checked, scale contents trough highlight {
-  background-color: #e22529;
+  background-color: #396ed6;
 }
 checkbutton check:checked, radiobutton radio:checked {
-  background-color: #e22529;
+  background-color: #396ed6;
   color: #fcfcfc;
-  border-color: #e22529;
+  border-color: #396ed6;
 }

@@ -262,9 +262,9 @@ else
   hi NormalFloat guifg=#eaebed guibg=#232426 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi FloatBorder guifg=#3d3e42 guibg=#232426 gui=NONE ctermfg=8 ctermbg=8 cterm=NONE
   hi FloatTitle guifg=#f28881 guibg=#232426 gui=bold ctermfg=1 ctermbg=8 cterm=bold
-  hi Cursor guifg=#1b1b1d guibg=#e22529 gui=NONE ctermfg=8 ctermbg=12 cterm=NONE
-  hi lCursor guifg=#1b1b1d guibg=#e22529 gui=NONE ctermfg=8 ctermbg=12 cterm=NONE
-  hi CursorIM guifg=#1b1b1d guibg=#e22529 gui=NONE ctermfg=8 ctermbg=12 cterm=NONE
+  hi Cursor guifg=#1b1b1d guibg=#396ed6 gui=NONE ctermfg=8 ctermbg=0 cterm=NONE
+  hi lCursor guifg=#1b1b1d guibg=#396ed6 gui=NONE ctermfg=8 ctermbg=0 cterm=NONE
+  hi CursorIM guifg=#1b1b1d guibg=#396ed6 gui=NONE ctermfg=8 ctermbg=0 cterm=NONE
   hi CursorLine guifg=NONE guibg=#2a2a2c gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi CursorColumn guifg=NONE guibg=#2a2a2c gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi ColorColumn guifg=NONE guibg=#2a2a2c gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
@@ -272,21 +272,21 @@ else
   hi LineNr guifg=#97989c guibg=NONE gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
   hi SignColumn guifg=#97989c guibg=#1b1b1d gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
   hi FoldColumn guifg=#97989c guibg=#1b1b1d gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
-  hi Folded guifg=#97989c guibg=#312223 gui=NONE ctermfg=15 ctermbg=8 cterm=NONE
-  hi Visual guifg=NONE guibg=#5d1e21 gui=NONE ctermfg=NONE ctermbg=12 cterm=NONE
-  hi VisualNOS guifg=NONE guibg=#431d1f gui=NONE ctermfg=NONE ctermbg=12 cterm=NONE
+  hi Folded guifg=#97989c guibg=#242832 gui=NONE ctermfg=15 ctermbg=8 cterm=NONE
+  hi Visual guifg=NONE guibg=#25375b gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
+  hi VisualNOS guifg=NONE guibg=#212c42 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi Search guifg=#eaebed guibg=#635229 gui=NONE ctermfg=NONE ctermbg=12 cterm=NONE
   hi IncSearch guifg=#1b1b1d guibg=#d0a43a gui=bold ctermfg=8 ctermbg=11 cterm=bold
   hi CurSearch guifg=#1b1b1d guibg=#d0a43a gui=bold ctermfg=8 ctermbg=11 cterm=bold
   hi Substitute guifg=#1b1b1d guibg=#ebb25f gui=NONE ctermfg=8 ctermbg=11 cterm=NONE
-  hi MatchParen guifg=NONE guibg=#512d2c gui=bold ctermfg=NONE ctermbg=12 cterm=bold
+  hi MatchParen guifg=NONE guibg=#313c52 gui=bold ctermfg=NONE ctermbg=8 cterm=bold
   hi Pmenu guifg=#eaebed guibg=#232426 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
-  hi PmenuSel guifg=#fcfcfc guibg=#e22529 gui=NONE ctermfg=7 ctermbg=12 cterm=NONE
+  hi PmenuSel guifg=#fcfcfc guibg=#396ed6 gui=NONE ctermfg=7 ctermbg=0 cterm=NONE
   hi PmenuSbar guifg=NONE guibg=#2e2f32 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi PmenuThumb guifg=NONE guibg=#97989c gui=NONE ctermfg=NONE ctermbg=15 cterm=NONE
   hi PmenuKind guifg=#00c2ca guibg=#232426 gui=NONE ctermfg=6 ctermbg=8 cterm=NONE
   hi PmenuExtra guifg=#bcbec1 guibg=#232426 gui=NONE ctermfg=7 ctermbg=8 cterm=NONE
-  hi WildMenu guifg=#fcfcfc guibg=#e22529 gui=NONE ctermfg=7 ctermbg=12 cterm=NONE
+  hi WildMenu guifg=#fcfcfc guibg=#396ed6 gui=NONE ctermfg=7 ctermbg=0 cterm=NONE
   hi StatusLine guifg=#eaebed guibg=#232426 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi StatusLineNC guifg=#97989c guibg=#1b1c1e gui=NONE ctermfg=15 ctermbg=8 cterm=NONE
   hi StatusLineTerm guifg=#eaebed guibg=#232426 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
@@ -309,7 +309,7 @@ else
   hi Question guifg=#6fc884 guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
   hi ErrorMsg guifg=#fb817a guibg=NONE gui=bold ctermfg=1 ctermbg=NONE cterm=bold
   hi WarningMsg guifg=#ebb25f guibg=NONE gui=NONE ctermfg=11 ctermbg=NONE cterm=NONE
-  hi QuickFixLine guifg=NONE guibg=#3b2626 gui=NONE ctermfg=NONE ctermbg=12 cterm=NONE
+  hi QuickFixLine guifg=NONE guibg=#282e3c gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi DiffAdd guifg=NONE guibg=#2c3e32 gui=NONE ctermfg=NONE ctermbg=10 cterm=NONE
   hi DiffChange guifg=NONE guibg=#3a3227 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
   hi DiffDelete guifg=#fb817a guibg=#482f30 gui=NONE ctermfg=1 ctermbg=12 cterm=NONE
@@ -349,7 +349,7 @@ else
   hi Delimiter guifg=#bcbec1 guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
   hi SpecialComment guifg=#97989c guibg=NONE gui=bold ctermfg=15 ctermbg=NONE cterm=bold
   hi Debug guifg=#ebb25f guibg=NONE gui=NONE ctermfg=11 ctermbg=NONE cterm=NONE
-  hi Underlined guifg=#ff968b guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
+  hi Underlined guifg=#9bbeff guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
   hi Ignore guifg=#97989c guibg=NONE gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
   hi Error guifg=#fb817a guibg=NONE gui=bold,underline ctermfg=1 ctermbg=NONE cterm=bold,underline
   hi Todo guifg=#ebb25f guibg=NONE gui=bold ctermfg=11 ctermbg=NONE cterm=bold
@@ -361,7 +361,7 @@ else
   hi diffChanged guifg=#ebb25f guibg=NONE gui=NONE ctermfg=11 ctermbg=NONE cterm=NONE
   hi diffFile guifg=#f28881 guibg=NONE gui=bold ctermfg=1 ctermbg=NONE cterm=bold
   hi diffLine guifg=#d98cd2 guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
-  hi helpHyperTextJump guifg=#ff968b guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
+  hi helpHyperTextJump guifg=#9bbeff guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
   hi markdownH1 guifg=#f28881 guibg=NONE gui=bold ctermfg=1 ctermbg=NONE cterm=bold
   let g:terminal_ansi_colors = ['#2640d3', '#fe3762', '#20aba2', '#c8ed17', '#eb3131', '#bd37f7', '#2fbfcf', '#99adb0', '#223cbf', '#e73259', '#1c948c', '#a9c413', '#dd2e2e', '#aa32e1', '#2aaab8', '#819294']
   if has('nvim')
@@ -371,10 +371,10 @@ else
     hi MsgSeparator guifg=#3d3e42 guibg=#1b1c1e gui=NONE ctermfg=8 ctermbg=8 cterm=NONE
     hi LspReferenceText guifg=NONE guibg=#343436 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
     hi LspReferenceRead guifg=NONE guibg=#343436 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
-    hi LspReferenceWrite guifg=NONE guibg=#462929 gui=NONE ctermfg=NONE ctermbg=12 cterm=NONE
+    hi LspReferenceWrite guifg=NONE guibg=#2c3547 gui=NONE ctermfg=NONE ctermbg=8 cterm=NONE
     hi LspInlayHint guifg=#bcbec1 guibg=#232426 gui=NONE ctermfg=7 ctermbg=8 cterm=NONE
     hi LspCodeLens guifg=#97989c guibg=NONE gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
-    hi LspSignatureActiveParameter guifg=NONE guibg=#462929 gui=bold ctermfg=NONE ctermbg=12 cterm=bold
+    hi LspSignatureActiveParameter guifg=NONE guibg=#2c3547 gui=bold ctermfg=NONE ctermbg=8 cterm=bold
     hi DiagnosticError guifg=#fb817a guibg=NONE gui=NONE ctermfg=1 ctermbg=NONE cterm=NONE
     hi DiagnosticWarn guifg=#ebb25f guibg=NONE gui=NONE ctermfg=11 ctermbg=NONE cterm=NONE
     hi DiagnosticInfo guifg=#7fb6ee guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
@@ -412,7 +412,7 @@ else
     hi @string.regexp guifg=#00c2ca guibg=NONE gui=NONE ctermfg=6 ctermbg=NONE cterm=NONE
     hi @string.special guifg=#00c2ca guibg=NONE gui=NONE ctermfg=6 ctermbg=NONE cterm=NONE
     hi @string.special.symbol guifg=#d98cd2 guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
-    hi @string.special.url guifg=#ff968b guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
+    hi @string.special.url guifg=#9bbeff guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
     hi @character guifg=#69c27e guibg=NONE gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
     hi @character.special guifg=#00c2ca guibg=NONE gui=NONE ctermfg=6 ctermbg=NONE cterm=NONE
     hi @number guifg=#d0a43a guibg=NONE gui=NONE ctermfg=11 ctermbg=NONE cterm=NONE
@@ -450,9 +450,9 @@ else
     hi @markup.italic guifg=#eaebed guibg=NONE gui=italic ctermfg=NONE ctermbg=NONE cterm=italic
     hi @markup.strikethrough guifg=#eaebed guibg=NONE gui=strikethrough ctermfg=NONE ctermbg=NONE cterm=strikethrough
     hi @markup.underline guifg=#eaebed guibg=NONE gui=underline ctermfg=NONE ctermbg=NONE cterm=underline
-    hi @markup.link guifg=#ff968b guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
-    hi @markup.link.url guifg=#ff968b guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
-    hi @markup.link.label guifg=#ff968b guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
+    hi @markup.link guifg=#9bbeff guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
+    hi @markup.link.url guifg=#9bbeff guibg=NONE gui=underline ctermfg=7 ctermbg=NONE cterm=underline
+    hi @markup.link.label guifg=#9bbeff guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
     hi @markup.raw guifg=#69c27e guibg=NONE gui=NONE ctermfg=15 ctermbg=NONE cterm=NONE
     hi @markup.list guifg=#bcbec1 guibg=NONE gui=NONE ctermfg=7 ctermbg=NONE cterm=NONE
     hi @markup.quote guifg=#97989c guibg=NONE gui=italic ctermfg=15 ctermbg=NONE cterm=italic

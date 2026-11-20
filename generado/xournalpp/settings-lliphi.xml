@@ -5,7 +5,7 @@
 <property name="backgroundColor" value="4282203714"/>
 <property name="selectionBorderColor" value="4281424879"/>
 <property name="selectionMarkerColor" value="4282873840"/>
-<property name="activeSelectionColor" value="4293010729"/>
+<property name="activeSelectionColor" value="4281954006"/>
 <property name="recolor.dark" value="4279242770"/>
 <property name="recolor.light" value="4293585901"/>
 <property name="colorPalette" value="~/.config/xournalpp/palettes/Lliphi.gpl"/>

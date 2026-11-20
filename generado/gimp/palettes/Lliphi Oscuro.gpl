@@ -11,9 +11,9 @@ Columns: 16
 151 152 156	Texto inactivo
 188 190 193	Texto secundario
 234 235 237	Texto
-226  37  41	Acento
-243  98  89	Acento suave
-255 150 139	Enlace
+ 57 110 214	Acento
+113 157 239	Acento suave
+155 190 255	Enlace
 251 129 122	Error
 235 178  95	Advertencia
 111 200 132	Éxito

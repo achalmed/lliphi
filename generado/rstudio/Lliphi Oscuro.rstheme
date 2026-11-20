@@ -18,10 +18,10 @@
   background: #2e2f32;
 }
 .ace_cursor {
-  color: #e22529;
+  color: #396ed6;
 }
 .ace_marker-layer .ace_selection {
-  background: #e2252955;
+  background: #396ed655;
 }
 .ace_selection.ace_start {
   box-shadow: 0 0 3px 0px #101012;
@@ -32,13 +32,13 @@
 }
 .ace_marker-layer .ace_bracket {
   margin: -1px 0 0 -1px;
-  border: 1px solid #f36259;
+  border: 1px solid #719def;
 }
 .ace_marker-layer .ace_active-line {
   background: #161719;
 }
 .ace_marker-layer .ace_selected-word {
-  border: 1px solid #f36259;
+  border: 1px solid #719def;
 }
 .ace_invisible {
   color: #3d3e42;
@@ -99,7 +99,7 @@
   font-weight: bold;
 }
 .ace_markup.ace_underline {
-  color: #ff968b;
+  color: #9bbeff;
 }
 .ace_invalid {
   color: #fcfcfc;
@@ -115,7 +115,7 @@
 .ace_bracket {
   margin: 0 !important;
   border: 0 !important;
-  background-color: #f3625955;
+  background-color: #719def55;
 }
 .ace_marker-layer .ace_foreign_line {
   position: absolute;
@@ -123,7 +123,7 @@
   background-color: #161719;
 }
 .ace_node-selector {
-  background-color: #e22529;
+  background-color: #396ed6;
 }
 .ace_comment-highlight {
   color: #101012;
@@ -143,7 +143,7 @@
   background-color: #161719;
 }
 .editor_dark.ace_editor_theme a {
-  color: #ff968b !important;
+  color: #9bbeff !important;
 }
 .terminal {
   background-color: #1b1b1d;
@@ -155,22 +155,22 @@
   -webkit-user-select: none;
 }
 .terminal.xterm-cursor-style-block.focus:not(.xterm-cursor-blink-on) .terminal-cursor {
-  background-color: #e22529;
+  background-color: #396ed6;
   color: #fcfcfc;
 }
 .terminal.focus.xterm-cursor-style-bar:not(.xterm-cursor-blink-on) .terminal-cursor::before,
 .terminal.focus.xterm-cursor-style-underline:not(.xterm-cursor-blink-on) .terminal-cursor::before {
   content: '';
   position: absolute;
-  background-color: #e22529;
+  background-color: #396ed6;
 }
 .terminal:not(.focus) .terminal-cursor {
-  outline: 1px solid #e22529;
+  outline: 1px solid #396ed6;
   outline-offset: -1px;
 }
 .terminal .xterm-selection div {
   position: absolute;
-  background-color: #e2252955;
+  background-color: #396ed655;
 }
 .terminal .xterm-viewport {
   background-color: #1b1b1d;
@@ -1755,11 +1755,11 @@
 }
 .ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line,
 .ace_editor.ace_autocomplete .ace_marker-layer .ace_line-hover {
-  background: #e2252944;
+  background: #396ed644;
   border: none;
 }
 .ace_editor.ace_autocomplete .ace_completion-highlight {
-  color: #ff968b;
+  color: #9bbeff;
 }
 .rstudio-themes-dark-menus .ace_editor.ace_autocomplete {
   background: #1b1c1e;
@@ -1768,11 +1768,11 @@
 }
 .rstudio-themes-dark-menus .ace_editor.ace_autocomplete .ace_marker-layer .ace_active-line,
 .rstudio-themes-dark-menus .ace_editor.ace_autocomplete .ace_marker-layer .ace_line-hover {
-  background: #e2252944;
+  background: #396ed644;
   border: none;
 }
 .rstudio-themes-dark-menus .ace_editor.ace_autocomplete .ace_completion-highlight {
-  color: #ff968b;
+  color: #9bbeff;
 }
 #rstudio_container, .rstudio-themes-flat .gwt-SplitLayoutPanel-HDragger,
 .rstudio-themes-flat .gwt-SplitLayoutPanel-VDragger {
@@ -1795,7 +1795,7 @@
 }
 .rstudio-themes-flat .gwt-TabLayoutPanelTab-selected .rstheme_tabLayoutCenter {
   background-color: #1b1c1e !important;
-  box-shadow: inset 0 2px 0 #e22529 !important;
+  box-shadow: inset 0 2px 0 #396ed6 !important;
 }
 .rstudio-themes-flat .gwt-TabLayoutPanelTab-selected .gwt-Label {
   color: #eaebed !important;

@@ -121,7 +121,7 @@
         "RegionMarker": {
             "text-color": "#97989c",
             "selected-text-color": "#fcfcfc",
-            "background-color": "#271819"
+            "background-color": "#1a1e29"
         },
         "Information": {
             "text-color": "#7fb6ee",
@@ -145,7 +145,7 @@
     },
     "editor-colors": {
         "BackgroundColor": "#101012",
-        "TextSelection": "#e22529",
+        "TextSelection": "#396ed6",
         "CurrentLine": "#161719",
         "IconBorder": "#101012",
         "LineNumbers": "#97989c",
@@ -154,15 +154,15 @@
         "IndentationLine": "#3d3e42",
         "TabMarker": "#3d3e42",
         "WordWrapMarker": "#3d3e42",
-        "CodeFolding": "#3d2020",
-        "BracketMatching": "#492524",
+        "CodeFolding": "#232c3e",
+        "BracketMatching": "#283349",
         "SearchHighlight": "#5d4b22",
         "ReplaceHighlight": "#34573d",
         "SpellChecking": "#fb817a",
         "ModifiedLines": "#ebb25f",
         "SavedLines": "#6fc884",
         "MarkBookmark": "#7fb6ee",
-        "MarkBreakpointActive": "#e22529",
+        "MarkBreakpointActive": "#396ed6",
         "MarkBreakpointReached": "#ebb25f",
         "MarkBreakpointDisabled": "#97989c",
         "MarkExecution": "#bcbec1",

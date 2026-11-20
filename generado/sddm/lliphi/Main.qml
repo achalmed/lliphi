@@ -30,9 +30,9 @@ Item {
     Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
     Kirigami.Theme.inherit: false
     // Lliphi (mejora 7): acento rojo dentro del tema (la fuente Inter la fija la configuración de SDDM)
-    Kirigami.Theme.highlightColor: "#e22529"
-    Kirigami.Theme.focusColor: "#e22529"
-    Kirigami.Theme.hoverColor: "#f36259"
+    Kirigami.Theme.highlightColor: "#396ed6"
+    Kirigami.Theme.focusColor: "#396ed6"
+    Kirigami.Theme.hoverColor: "#719def"
 
     width: 1600
     height: 900

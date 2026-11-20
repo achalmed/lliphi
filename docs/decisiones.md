@@ -206,6 +206,12 @@ Una entrada por decisión, con fecha, lo decidido y el motivo. Lo pendiente va a
   (carpetas azules, para el claro) y crea `Papirus-Dark-Lliphi`, un tema superpuesto que hereda de Papirus-Dark y solo declara
   enlaces a las variantes rojas de todo icono que acaba en una carpeta azul (lugares, `inode-directory`, `user-home`…). El
   oscuro usa ese superpuesto. Efecto secundario bueno: Home y Escritorio, que antes quedaban azules en el oscuro, ahora son rojos.
+- **4.39 (2026-11-19) El acento del oscuro, azul como el del claro (supera a 4.25).** La auditoría visual de los trece
+  programas de la familia de los studios mostró que el rojo de Nothing del oscuro (`#e22529`) casi coincide con el
+  rojo de error (`#da4453`): lo elegido parecía un fallo, y Kvantum seguía pintando azules los conmutados y las
+  casillas, con dos acentos en una ventana. El autor eligió el azul: `acento.oscuro = azul-whitesur` en
+  `modulos/esquema/ajustes.json` (base `#396ed6`, con todos los pares de contraste en regla), regenerado con
+  `paleta.py --aplicar` y `generar.py --aplicar`. El rojo sigue como acento elegible (`--acento rojo`).
 - **4.38 (2026-11-19) Un icono por tipo de documento y la X de cerrar legible.** El autor vio en Dolphin los `.md`, `.pdf`
   y `.docx` con el mismo icono azul, y en «Acerca de KDE» el botón «Close» rojo con su X roja. Causas medidas: (1) los
   paquetes `obsidian` y `marktext` instalan en `/usr/share/mime/packages/` un `<icon name="x-office-document"/>` para

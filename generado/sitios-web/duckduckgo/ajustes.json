@@ -26,16 +26,16 @@
         "k7": "101012",
         "kj": "101012",
         "k8": "eaebed",
-        "k9": "ff968b",
+        "k9": "9bbeff",
         "kaa": "bcbec1",
         "kx": "97989c",
         "k21": "1b1c1e",
         "kt": "Inter",
         "ka": "Inter"
       },
-      "inicio": "https://duckduckgo.com/?kae=d&k7=101012&kj=101012&k8=eaebed&k9=ff968b&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter",
-      "ajustes": "https://duckduckgo.com/settings?kae=d&k7=101012&kj=101012&k8=eaebed&k9=ff968b&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter",
-      "buscador": "https://duckduckgo.com/?q=%s&kae=d&k7=101012&kj=101012&k8=eaebed&k9=ff968b&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter"
+      "inicio": "https://duckduckgo.com/?kae=d&k7=101012&kj=101012&k8=eaebed&k9=9bbeff&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter",
+      "ajustes": "https://duckduckgo.com/settings?kae=d&k7=101012&kj=101012&k8=eaebed&k9=9bbeff&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter",
+      "buscador": "https://duckduckgo.com/?q=%s&kae=d&k7=101012&kj=101012&k8=eaebed&k9=9bbeff&kaa=bcbec1&kx=97989c&k21=1b1c1e&kt=Inter&ka=Inter"
     }
   }
 }
