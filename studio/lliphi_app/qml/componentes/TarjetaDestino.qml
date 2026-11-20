@@ -19,8 +19,8 @@ QQC2.ItemDelegate {
     Accessible.name: (datos.nombre || "") + ": generado " + (datos.generado || "") + ", " + (datos.instalacion || "")
 
     background: Rectangle {
-        radius: Kirigami.Units.cornerRadius
-        color: raiz.elegida ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.12)
+        radius: Kirigami.Units.cornerRadius * 2
+        color: raiz.elegida ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.10)
              : raiz.hovered ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.hoverColor, 0.1) : Kirigami.Theme.backgroundColor
         border.width: 1
         border.color: raiz.elegida ? Kirigami.Theme.highlightColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, Kirigami.Theme.frameContrast)
@@ -49,9 +49,18 @@ QQC2.ItemDelegate {
                 nivel: raiz.datos.nivel_instalacion === "inactivo" ? "" : raiz.datos.nivel_instalacion || ""
                 icono: "install"
             }
-            EtiquetaNivel { visible: text !== ""; text: raiz.compat.texto || ""; nivel: raiz.compat.nivel || ""; icono: "dialog-information" }
-            EtiquetaNivel { visible: text !== ""; text: raiz.datos.construccion && raiz.datos.construccion !== "—" ? "construido " + raiz.datos.construccion : ""; icono: "view-calendar" }
             EtiquetaNivel { visible: text !== ""; text: raiz.datos.privilegiado ? "pide pkexec: en la terminal" : ""; nivel: "neutro"; icono: "dialog-password" }
+        }
+        // 2026-11-19: la compatibilidad y la fecha, en una línea tenue (antes, dos etiquetas más con iconos a todo color:
+        // cinco por tarjeta)
+        QQC2.Label {
+            readonly property string fecha: raiz.datos.construccion && raiz.datos.construccion !== "—" ? "construido " + raiz.datos.construccion : ""
+            visible: text !== ""
+            text: [raiz.compat.texto || "", fecha].filter(t => t).join(" · ")
+            color: raiz.compat.nivel === "negativo" ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
+            font: Kirigami.Theme.smallFont
+            elide: Text.ElideRight
+            Layout.fillWidth: true
         }
     }
 }

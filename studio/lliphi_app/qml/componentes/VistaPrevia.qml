@@ -150,20 +150,26 @@ Loader {
             QQC2.Label { text: "Tamaño base: " + ((studio.centro.sistema.tipografia || {}).tamano || "—"); color: Kirigami.Theme.disabledTextColor }
             Repeater {
                 model: studio.centro.fuentes
-                delegate: RowLayout {
+                // 2026-11-19: el nombre de la familia y su estado encima de su muestra (antes, al otro lado de la ventana)
+                delegate: ColumnLayout {
                     required property var modelData
-                    spacing: Kirigami.Units.largeSpacing
+                    Layout.fillWidth: true
+                    Layout.topMargin: Kirigami.Units.smallSpacing
+                    spacing: Kirigami.Units.smallSpacing / 2
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing
+                        QQC2.Label { text: modelData.familia; font.weight: Font.DemiBold }
+                        EtiquetaNivel {
+                            visible: text !== ""; text: modelData.generica ? "genérica" : modelData.instalada === undefined || modelData.instalada === null ? "sin fc-list" : modelData.instalada ? "instalada" : "no instalada"
+                            nivel: modelData.generica ? "" : modelData.instalada ? "positivo" : "neutro"
+                        }
+                    }
                     Kirigami.Heading {                    // la muestra: la familia es un dato de los tokens; el tamaño, el del tema
                         level: 3
                         text: "El veloz murciélago hindú comía feliz cardillo y kiwi · 0123456789"
                         font.family: modelData.familia
                         elide: Text.ElideRight
                         Layout.fillWidth: true
-                    }
-                    QQC2.Label { text: modelData.familia; font.bold: true }
-                    EtiquetaNivel {
-                        visible: text !== ""; text: modelData.generica ? "genérica" : modelData.instalada === undefined || modelData.instalada === null ? "sin fc-list" : modelData.instalada ? "instalada" : "no instalada"
-                        nivel: modelData.generica ? "" : modelData.instalada ? "positivo" : "neutro"
                     }
                 }
             }

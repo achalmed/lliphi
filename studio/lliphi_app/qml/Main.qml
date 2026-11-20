@@ -104,12 +104,15 @@ VentanaBase {
                 QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
             }
             QQC2.ToolSeparator { visible: ventana.centro.area !== "diseno" }
-            Kirigami.Icon { source: ventana.centro.datosArea.icono || "preferences-system"; implicitWidth: Kirigami.Units.iconSizes.smallMedium; implicitHeight: implicitWidth }
-            QQC2.Label { text: ventana.centro.datosArea.titulo || ""; font.bold: true }
+            QQC2.Label { text: ventana.centro.datosArea.titulo || ""; font.bold: true; Layout.leftMargin: Kirigami.Units.smallSpacing }
             Item { Layout.fillWidth: true }
             BotonAccion { accion: ventana.registro.accion("ver.releer"); conTexto: false }
-            BotonAccion { accion: ventana.registro.accion("proyecto.verificar"); conTexto: true }
-            BotonAccion { accion: ventana.registro.accion("proyecto.comprobar"); conTexto: true }
+            // verificar y comprobar, juntos en un pozo (antes, dos iconos de recarga seguidos con releer)
+            GrupoOpciones {
+                titulo: "Comprobaciones"
+                BotonAccion { accion: ventana.registro.accion("proyecto.verificar"); conTexto: true }
+                BotonAccion { accion: ventana.registro.accion("proyecto.comprobar"); conTexto: true }
+            }
             QQC2.ToolSeparator {}
             BotonAccion { accion: ventana.registro.accion("ver.salida"); conTexto: false }
         }
@@ -154,19 +157,13 @@ VentanaBase {
                                 elide: Text.ElideRight
                             }
                         }
-                        QQC2.ButtonGroup { id: grupoVariante }
-                        Repeater {
-                            model: [["claro", "Claro", "weather-clear"], ["oscuro", "Oscuro", "weather-clear-night"]]
-                            delegate: QQC2.ToolButton {
-                                required property var modelData
-                                text: modelData[1]
-                                icon.name: modelData[2]
-                                checkable: true
-                                checked: ventana.varianteVista === modelData[0]
-                                QQC2.ButtonGroup.group: grupoVariante
-                                onClicked: ventana.registro.accion("ver.variante." + modelData[0]).disparar()
-                                Accessible.name: "Maqueta en Lliphi " + modelData[1]
-                            }
+                        // 2026-11-19: claro u oscuro en un pozo (gui-comun 4.2), no dos botones sueltos
+                        SelectorSegmentado {
+                            titulo: "Variante de la maqueta"
+                            opciones: [{ clave: "claro", texto: "Claro", icono: "weather-clear", descripcion: "La maqueta en Lliphi Claro" },
+                                       { clave: "oscuro", texto: "Oscuro", icono: "weather-clear-night", descripcion: "La maqueta en Lliphi Oscuro" }]
+                            onElegida: clave => ventana.registro.accion("ver.variante." + clave).disparar()
+                            Binding on actual { value: ventana.varianteVista }
                         }
                     }
                     Maqueta {
@@ -183,7 +180,10 @@ VentanaBase {
                 PaginaArea {}
             }
         }
+        // 2026-11-19: al pie, o los destinos o los seis pasos, nunca los dos apilados (con la salida, eran tres paneles y el
+        // área quedaba en seis líneas): mientras hay plan, los pasos ocupan el sitio de los destinos
         PanelDestinos {
+            visible: !panelPasos.visible
             QQC2.SplitView.preferredHeight: Kirigami.Units.gridUnit * 11
             QQC2.SplitView.minimumHeight: Kirigami.Units.gridUnit * 5
         }

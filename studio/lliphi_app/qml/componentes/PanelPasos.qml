@@ -24,13 +24,11 @@ ColumnLayout {
         Layout.margins: Kirigami.Units.smallSpacing
         Kirigami.Heading { level: 3; text: raiz.plan.titulo || "Sin plan"; Layout.fillWidth: true; elide: Text.ElideRight }
         EtiquetaNivel { visible: text !== ""; text: raiz.plan.estadoOperacion ? studio.acciones.accion("escr.ejecutar." + raiz.plan.tipo).operacionTexto : "" }
-        BotonAccion { accion: studio.acciones.accion("escr.ejecutar"); conTexto: true }
-        QQC2.ToolButton {
-            icon.name: "window-close"
+        BotonPrincipal { accion: studio.acciones.accion("escr.ejecutar") }
+        // 2026-11-19: la X neutra de gui-comun (antes, «window-close»: un círculo rojo en Colloid)
+        BotonCierre {
+            text: "Cerrar los pasos (descarta el plan si no se ejecutó)"
             onClicked: { raiz.escritura.descartar(); raiz.cerrar() }
-            Accessible.name: "Cerrar los pasos"
-            QQC2.ToolTip.text: "Cerrar (descarta el plan si no se ejecutó)"
-            QQC2.ToolTip.visible: hovered
         }
     }
     PasosEscritura {

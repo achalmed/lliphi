@@ -41,7 +41,7 @@ ColumnLayout {
             elide: Text.ElideRight
             Layout.maximumWidth: Kirigami.Units.gridUnit * 26
         }
-        BotonAccion { accion: studio.acciones.accion("escr.generar_cambios"); conTexto: true }
+        BotonPrincipal { accion: studio.acciones.accion("escr.generar_cambios") }
     }
     Kirigami.Separator { Layout.fillWidth: true }
 
@@ -96,11 +96,23 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: Kirigami.Units.smallSpacing
         QQC2.ItemDelegate {
+            id: area
             Layout.preferredWidth: Kirigami.Units.gridUnit * 10
             Layout.alignment: Qt.AlignTop
             text: grupo.modelData.titulo
             icon.name: grupo.modelData.icono
             highlighted: raiz.centro.area === grupo.modelData.id
+            hoverEnabled: true
+            leftInset: Kirigami.Units.smallSpacing / 2
+            rightInset: Kirigami.Units.smallSpacing / 2
+            leftPadding: Kirigami.Units.largeSpacing
+            // 2026-11-19: el área elegida teñida con su marca (antes, el bloque lleno del color de selección)
+            background: FondoFila { fila: area }
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.smallSpacing
+                Kirigami.Icon { source: area.icon.name; implicitWidth: Kirigami.Units.iconSizes.small; implicitHeight: implicitWidth }
+                QQC2.Label { text: area.text; elide: Text.ElideRight; Layout.fillWidth: true; font.weight: area.highlighted ? Font.DemiBold : Font.Normal }
+            }
             onClicked: raiz.centro.fijarArea(grupo.modelData.id)
             Accessible.name: "Abrir el área " + grupo.modelData.titulo
             QQC2.ToolTip.text: grupo.modelData.que
@@ -110,7 +122,8 @@ ColumnLayout {
         Flow {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignTop
-            spacing: 0
+            Layout.topMargin: Kirigami.Units.smallSpacing / 2
+            spacing: Kirigami.Units.smallSpacing / 2
             QQC2.Label {
                 visible: grupo.modelData.destinos.length === 0
                 height: Kirigami.Units.gridUnit * 1.8
@@ -121,28 +134,28 @@ ColumnLayout {
             }
             Repeater {
                 model: grupo.modelData.destinos
-                delegate: QQC2.ItemDelegate {
-                    id: destino
+                // 2026-11-19: cada destino, una píldora (OpcionColor de gui-comun 4.2): el elegido teñido y con borde; el
+                // punto solo si se aparta de lo común (desfasado o sin generar, en neutro; un fallo, en negativo), no un
+                // punto naranja igual en los treinta
+                // cada píldora en su pozo, para que se lea como opción también sin el ratón encima
+                delegate: GrupoOpciones {
+                    id: pozoDestino
                     required property var modelData
-                    readonly property bool pendiente: ["desfasado", "sin_generar"].indexOf(modelData.clave_generado) >= 0
-                    readonly property string atencion: (pendiente ? modelData.generado.toLowerCase() : "")
-                                                       + (modelData.clave_instalacion === "modificado" ? (pendiente ? " · " : "") + "instalación modificada" : "")
-                    highlighted: raiz.centro.area === grupo.modelData.id && raiz.centro.destino === modelData.id
-                    onClicked: raiz.centro.irADestino(modelData.id)
-                    Accessible.name: modelData.nombre + ": generado " + modelData.generado.toLowerCase() + ", " + modelData.instalacion.toLowerCase()
-                    QQC2.ToolTip.text: "Generado: " + modelData.generado.toLowerCase() + " · " + modelData.instalacion.toLowerCase()
-                    QQC2.ToolTip.visible: hovered
-                    QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                    contentItem: RowLayout {
-                        spacing: Kirigami.Units.smallSpacing
-                        QQC2.Label { text: "●"; color: destino.highlighted ? Kirigami.Theme.highlightedTextColor : raiz.colorDe(destino.modelData.nivel_generado) }
-                        QQC2.Label { text: destino.modelData.nombre; color: destino.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor }
-                        QQC2.Label {
-                            visible: destino.atencion !== ""
-                            text: destino.atencion
-                            color: destino.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.negativeTextColor
-                            font: Kirigami.Theme.smallFont
-                        }
+                    titulo: modelData.nombre
+                    OpcionColor {
+                        id: destino
+                        readonly property var modelData: pozoDestino.modelData
+                        readonly property bool pendiente: ["desfasado", "sin_generar"].indexOf(modelData.clave_generado) >= 0
+                        readonly property string atencion: (pendiente ? modelData.generado.toLowerCase() : "")
+                                                           + (modelData.clave_instalacion === "modificado" ? (pendiente ? " · " : "") + "instalación modificada" : "")
+                        text: modelData.nombre + (atencion !== "" ? " · " + atencion : "")
+                        color: modelData.nivel_generado === "negativo" ? Kirigami.Theme.negativeTextColor
+                             : pendiente || modelData.clave_instalacion === "modificado" ? Kirigami.Theme.neutralTextColor : "transparent"
+                        compacta: true
+                        elegida: raiz.centro.area === grupo.modelData.id && raiz.centro.destino === modelData.id
+                        descripcion: "Generado: " + modelData.generado.toLowerCase() + " · " + modelData.instalacion.toLowerCase()
+                        onClicked: raiz.centro.irADestino(modelData.id)
+                        Accessible.name: modelData.nombre + ": generado " + modelData.generado.toLowerCase() + ", " + modelData.instalacion.toLowerCase()
                     }
                 }
             }
