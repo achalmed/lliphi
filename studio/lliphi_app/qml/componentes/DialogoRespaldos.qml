@@ -1,4 +1,4 @@
-// DialogoRespaldos — «Respaldos y volver atrás…»: cada respaldo del instalador ($XDG_STATE_HOME/lliphi/respaldos/<fecha>)
+// DialogoRespaldos — «Respaldos y volver atrás…»: cada respaldo del instalador (<respaldos>/<fecha>: $XDG_STATE_HOME/lliphi/respaldos o el disco de instalar.json, 4.40)
 // con sus archivos y su UNDO.sh; elegir uno fija la operación «Volver atrás con un respaldo»: F5 enseña el guion,
 // Ctrl+Intro lo corre tras confirmar. Nada se borra desde aquí.
 import QtQuick

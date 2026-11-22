@@ -9,6 +9,7 @@ Cada módulo de clase `paquete` expone `generar(tokens, marca, destino: Path) ->
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent.parent
@@ -16,6 +17,34 @@ TOKENS = RAIZ / "tokens" / "tokens.json"
 MARCA = RAIZ / "tokens" / "marca.json"
 VERSION = (RAIZ / "VERSION").read_text(encoding="utf-8").strip() if (RAIZ / "VERSION").exists() else "0.1.0"
 CABECERA_INI = "# GENERADO por herramientas/generar.py desde tokens/; no editar\n"
+
+
+def respaldos_propios(id_: str = "lliphi") -> Path | None:
+    """La carpeta de respaldos que eligió el usuario (decisiones 4.40), o None: `$LLIPHI_RESPALDOS` o la clave
+    `respaldos` de `$XDG_CONFIG_HOME/<id>/instalar.json` (un disco externo, para no respaldar en el de la máquina)."""
+    elegida = os.environ.get(f"{id_.upper()}_RESPALDOS")
+    if not elegida:
+        conf = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / id_ / "instalar.json"
+        try:
+            elegida = json.loads(conf.read_text(encoding="utf-8")).get("respaldos")
+        except (OSError, ValueError, AttributeError):
+            elegida = None
+    return Path(elegida).expanduser() if elegida else None
+
+
+def carpeta_respaldos(id_: str = "lliphi", exigir: bool = True) -> Path:
+    """Dónde van los respaldos y los UNDO.sh del instalador: la carpeta elegida (`respaldos_propios`) o, sin elección,
+    `$XDG_STATE_HOME/<id>/respaldos`. Si se eligió una y no existe (el disco no está montado), con `exigir` se detiene
+    (sale 3) en lugar de respaldar en la máquina; sin `exigir` (simular, listar) solo la devuelve."""
+    propia = respaldos_propios(id_)
+    if propia is None:
+        return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / id_ / "respaldos"
+    if exigir and not propia.is_dir():
+        print(f"la carpeta de respaldos elegida no está: {propia}\n"
+              "conecta el disco y vuelve a intentarlo (no se respalda en la máquina en su lugar); se elige en "
+              f"$XDG_CONFIG_HOME/{id_}/instalar.json o con {id_.upper()}_RESPALDOS")
+        raise SystemExit(3)
+    return propia
 
 
 def cargar() -> tuple[dict, dict]:

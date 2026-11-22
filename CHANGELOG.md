@@ -5,6 +5,10 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
 ## [Unreleased]
 
 ### Changed
+- **Los respaldos del instalador, en el disco que se elija** (2026-11-21, decisiones 4.40): `instalar.py`, `gtk-root`
+  y `sddm` respaldan en `$LLIPHI_RESPALDOS` o en la carpeta de `~/.config/lliphi/instalar.json` (un disco externo);
+  sin elección, en `~/.local/state/lliphi/respaldos` como antes. Si el disco elegido no está, aplicar sale con 3 sin
+  tocar nada, en lugar de respaldar en la máquina. Lliphi Studio lista los respaldos de esa misma carpeta.
 - **Kvantum sigue a la variante** (2026-11-18, decisiones 5.52): la vigilancia de `fondo-variante` pone `widgetStyle` en `kvantum` o `kvantum-dark` según el esquema, si Kvantum usa `Lliphi`, y avisa StyleChanged para las ventanas abiertas.
 
 ### Fixed

@@ -9,7 +9,7 @@ orden como root, que pide la contraseña) se enlazan en `~root/.config/gtk-3.0/`
 **enlaces, no copias**, para que sigan a la variante (la vigilancia de fondo-variante cambia la línea de `gtk.css`, y
 KDE reescribe `colors.css` y los botones). `settings.ini` no se enlaza: el tema y los iconos llegan por xsettingsd.
 No sobrescribe nada de root que no sea ya uno de estos enlaces: si hay un archivo propio, se detiene sin tocar nada.
-Deja `UNDO.sh` en `$XDG_STATE_HOME/lliphi/respaldos/<fecha>_gtk-root/`: quita los enlaces.
+Deja `UNDO.sh` en `<respaldos>/<fecha>_gtk-root/`: quita los enlaces.
 Desde una terminal se usa `sudo`; sin terminal, `pkexec` y su diálogo. pkexec no sirve en una terminal que no es de la
 sesión de escritorio (la de un asistente o una sesión remota): polkit responde «No session for cookie».
 
@@ -27,7 +27,6 @@ from datetime import datetime
 from pathlib import Path
 
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "lliphi"
 RAIZ_DE_ROOT = "$(getent passwd root | cut -d: -f6)"   # se resuelve dentro de pkexec
 # lo que GTK lee de la carpeta del usuario: la hoja (que importa los colores de KDE y los de Lliphi) y los botones
 ARCHIVOS = {"gtk-3.0": ["gtk.css", "colors.css", "lliphi-claro.css", "lliphi-oscuro.css", "window_decorations.css", "assets"],
@@ -73,6 +72,9 @@ def como_root() -> list[str] | None:
 
 def main(aplicar: bool | None = None) -> int:
     aplicar = "--aplicar" in sys.argv if aplicar is None else aplicar
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "herramientas"))
+    from nucleo import carpeta_respaldos  # decisiones 4.40: el disco de respaldos elegido, antes de tocar nada
+    respaldos = carpeta_respaldos("lliphi", exigir=aplicar)
     hoja = CONFIG / "gtk-3.0" / "gtk.css"
     if "lliphi-" not in (hoja.read_text(encoding="utf-8", errors="ignore") if hoja.exists() else ""):
         print("GTK de Lliphi no está aplicado (gtk.css no importa una hoja de Lliphi): instala antes el complemento gtk")
@@ -91,7 +93,7 @@ def main(aplicar: bool | None = None) -> int:
         print("root ya tiene archivos propios en esos destinos; no se tocó nada"); return 3
     if r.returncode:
         print(f"{root[0]} terminó con {r.returncode}: no se enlazó nada (¿contraseña cancelada o incorrecta?)"); return 1
-    carpeta = STATE / "respaldos" / f"{datetime.now():%Y-%m-%d_%H%M%S}_gtk-root"
+    carpeta = respaldos / f"{datetime.now():%Y-%m-%d_%H%M%S}_gtk-root"
     carpeta.mkdir(parents=True, exist_ok=True)
     undo = carpeta / "UNDO.sh"
     undo.write_text("#!/usr/bin/env bash\n# UNDO de GTK de Lliphi para root: quita los enlaces de ~root/.config/gtk-3.0 y gtk-4.0\n"

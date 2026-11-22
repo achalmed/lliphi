@@ -10,7 +10,8 @@ pkexec: `instalar.py sddm`).
 
 Antes de tocar nada se respaldan, con su SHA-256 verificada, los archivos que declaran los `respaldos()` de los
 `aplicar.py` de los módulos (la configuración que Plasma reescribe al aplicar un tema, el perfil de Konsole, las notas
-de Plasma) en `$XDG_STATE_HOME/<id>/respaldos/<fecha>/`, con un `UNDO.sh` que restaura y desinstala. Lo instalado
+de Plasma) en `<respaldos>/<fecha>/` (`carpeta_respaldos`: `$XDG_STATE_HOME/<id>/respaldos`, o un disco externo si
+se eligió; decisiones 4.40), con un `UNDO.sh` que restaura y desinstala. Lo instalado
 queda en `$XDG_STATE_HOME/<id>/instalado.json`. Con `--aplicar-tema` se llama al `aplicar()` del tema global y después
 al de cada módulo, en el orden del registro. Solo biblioteca estándar; Python ≥ 3.10."""
 from __future__ import annotations
@@ -25,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from . import RAIZ, VERSION, cargar, registro
+from . import RAIZ, VERSION, cargar, carpeta_respaldos, registro
 
 _, MARCA = cargar()
 ID = MARCA["id"]
@@ -219,7 +220,7 @@ def _respaldables(ctx: Contexto) -> list[tuple[Path, str, str, Path]]:
 
 def respaldar(ctx: Contexto, aplicar: bool) -> tuple[Path, list[tuple[Path, str, str, Path]]]:
     """Copia lo que existe de lo respaldable y devuelve todo lo respaldable (para el UNDO.sh)."""
-    carpeta = STATE / "respaldos" / datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    carpeta = carpeta_respaldos(MARCA["id"], exigir=aplicar) / datetime.now().strftime("%Y-%m-%d_%H%M%S")
     sumas, todos = {}, _respaldables(ctx)
     for ruta, modo, rotulo, rel in todos:
         if not ruta.exists() or (modo == "completar" and not any(ruta.iterdir())):

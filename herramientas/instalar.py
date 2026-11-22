@@ -5,8 +5,11 @@ Solo escribe en `$XDG_DATA_HOME` (`~/.local/share`), `$XDG_CONFIG_HOME` (`~/.con
 editores, en `~/.vscode/extensions/` y en Positron y VSCodium si existen; nunca en `/usr` (salvo `sddm`, con pkexec) ni en la carpeta de root (salvo `gtk-root`, enlaces con pkexec).
 Qué instala cada módulo lo dice su `modulo.json`; el núcleo está en `herramientas/nucleo/instalacion.py`
 (docs/arquitectura.md). Antes de tocar nada respalda la configuración que cambia Plasma al aplicar un tema, con su
-SHA-256 verificada, en `$XDG_STATE_HOME/<id>/respaldos/<fecha>/` y deja allí un `UNDO.sh` que restaura byte a byte y
+SHA-256 verificada, en `<respaldos>/<fecha>/` y deja allí un `UNDO.sh` que restaura byte a byte y
 desinstala. Lo instalado queda anotado en `$XDG_STATE_HOME/<id>/instalado.json`.
+`<respaldos>` es `$XDG_STATE_HOME/<id>/respaldos` o, si se eligió, la carpeta de `$LLIPHI_RESPALDOS` o de la clave
+`respaldos` de `$XDG_CONFIG_HOME/lliphi/instalar.json` (un disco externo); sin ese disco, aplicar sale con 3 sin
+tocar nada (decisiones 4.40).
 
 Uso:
   python3 herramientas/instalar.py                       simula la instalación (no escribe nada)

@@ -289,9 +289,24 @@ class Respaldo:
     archivos: int
 
 
+def carpeta_respaldos() -> Path:
+    """Donde deja sus respaldos el instalador (decisiones 4.40; la misma regla que `carpeta_respaldos` del núcleo):
+    `$LLIPHI_RESPALDOS`, la clave `respaldos` de `$XDG_CONFIG_HOME/lliphi/instalar.json` o `$XDG_STATE_HOME/lliphi/respaldos`."""
+    id_ = marca()["id"]
+    elegida = os.environ.get(f"{id_.upper()}_RESPALDOS")
+    if not elegida:
+        conf = Path(os.environ.get("XDG_CONFIG_HOME") or home() / ".config") / id_ / "instalar.json"
+        try:
+            elegida = json.loads(conf.read_text(encoding="utf-8")).get("respaldos")
+        except (OSError, ValueError, AttributeError):
+            elegida = None
+    return Path(elegida).expanduser() if elegida else state_lliphi() / "respaldos"
+
+
 def respaldos() -> list[Respaldo]:
-    """Los respaldos del instalador (más reciente primero), cada uno con su UNDO.sh."""
-    base = state_lliphi() / "respaldos"
+    """Los respaldos del instalador (más reciente primero), cada uno con su UNDO.sh; si están en un disco externo que
+    no está montado, ninguno."""
+    base = carpeta_respaldos()
     salida = []
     for d in sorted(base.iterdir(), reverse=True) if base.is_dir() else []:
         if (d / "UNDO.sh").exists():

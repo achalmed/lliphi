@@ -210,7 +210,7 @@ class Operaciones(QObject):
         if o.sobre_destino and self.destinos.hayActual:
             lineas.append(f"Destino: {self.destinos.nombre} ({self.destinos.id}).")
         if o.instala and o.id != "revertir":
-            lineas.append("Reversible: el instalador respalda con SHA-256 lo que cambia y deja UNDO.sh en ~/.local/state/lliphi/respaldos/<fecha>/ "
+            lineas.append(f"Reversible: el instalador respalda con SHA-256 lo que cambia y deja UNDO.sh en {proyecto.carpeta_respaldos()}/<fecha>/ "
                           "(Herramientas › Respaldos y volver atrás…).")
         if o.id == "revertir":
             lineas.append(f"Respaldo: {self._respaldo}")

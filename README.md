@@ -15,8 +15,12 @@ python3 herramientas/instalar.py dependencias --aplicar           # Papirus, cur
 python3 herramientas/instalar.py --aplicar --aplicar-tema oscuro  # instala en ~/.local/share y aplica el tema
 python3 herramientas/instalar.py comprobar                        # todo instalado, de esta versión y reconocido por KDE
 python3 herramientas/instalar.py desinstalar --aplicar            # retira lo instalado
-bash ~/.local/state/lliphi/respaldos/<fecha>/UNDO.sh              # vuelve exactamente a lo de antes
+bash <respaldos>/<fecha>/UNDO.sh                                  # vuelve exactamente a lo de antes
 ```
+
+`<respaldos>` es `~/.local/state/lliphi/respaldos` o, para no respaldar en el disco de la máquina, la carpeta que
+se elija en `~/.config/lliphi/instalar.json` (`{"respaldos": "<carpeta en un disco externo>"}`) o en
+`LLIPHI_RESPALDOS`; si esa carpeta no está, el instalador no toca nada (decisiones 4.40).
 
 Requiere Plasma 6 (probado en 6.6) y Python ≥ 3.10; nunca pide `sudo`, salvo el inicio de sesión SDDM
 (`instalar.py sddm`, con pkexec). Para desarrollar:

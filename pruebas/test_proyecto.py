@@ -1083,6 +1083,45 @@ def _entorno(tmp: Path) -> dict:
     return env
 
 
+def test_respaldos_en_el_disco_elegido(tmp_path: Path, monkeypatch):
+    """Decisiones 4.40: sin elección, en $XDG_STATE_HOME; con instalar.json o LLIPHI_RESPALDOS, en esa carpeta; y si
+    esa carpeta no está (el disco sin montar), aplicar se detiene con 3 en lugar de respaldar en la máquina."""
+    from nucleo import carpeta_respaldos
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
+    monkeypatch.delenv("LLIPHI_RESPALDOS", raising=False)
+    assert carpeta_respaldos() == tmp_path / "state" / "lliphi" / "respaldos"
+    disco = tmp_path / "disco" / "lliphi"
+    (tmp_path / "config" / "lliphi").mkdir(parents=True)
+    (tmp_path / "config" / "lliphi" / "instalar.json").write_text(json.dumps({"respaldos": str(disco)}), encoding="utf-8")
+    assert carpeta_respaldos(exigir=False) == disco          # simular o listar: no exige el disco
+    with pytest.raises(SystemExit) as salida:
+        carpeta_respaldos()
+    assert salida.value.code == 3
+    disco.mkdir(parents=True)
+    assert carpeta_respaldos() == disco
+    monkeypatch.setenv("LLIPHI_RESPALDOS", str(tmp_path / "otro"))
+    assert carpeta_respaldos(exigir=False) == tmp_path / "otro"
+
+
+@pytest.mark.skipif(shutil.which("plasmashell") is None, reason="sin Plasma")
+def test_sin_el_disco_de_respaldos_no_se_instala_nada(tmp_path: Path):
+    env = _entorno(tmp_path)
+    env.pop("LLIPHI_RESPALDOS", None)
+    conf = tmp_path / ".config" / "lliphi"
+    conf.mkdir(parents=True)
+    (conf / "instalar.json").write_text(json.dumps({"respaldos": str(tmp_path / "sin-montar" / "lliphi")}), encoding="utf-8")
+    (tmp_path / ".config" / "kdeglobals").write_text("[General]\nColorScheme=BreezeDark\n", encoding="utf-8")
+    def archivos() -> dict:                                     # sin .cache: la caché de shaders de Mesa no es nuestra
+        return {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*")
+                if p.is_file() and p.relative_to(tmp_path).parts[0] != ".cache"}
+    antes = archivos()
+    r = correr("herramientas/instalar.py", "--aplicar", env=env)
+    assert r.returncode == 3, r.stdout + r.stderr
+    assert "no se respalda en la máquina" in r.stdout
+    assert archivos() == antes                                  # ni respaldo en ~/.local/state ni nada instalado
+
+
 @pytest.mark.skipif(shutil.which("plasmashell") is None, reason="sin Plasma")
 def test_instalar_y_desinstalar_restaura(tmp_path: Path):
     env = _entorno(tmp_path)

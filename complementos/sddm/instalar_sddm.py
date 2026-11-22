@@ -6,7 +6,7 @@ Qué hace con `--aplicar` (en un solo `pkexec`, que pide la contraseña en el di
 - escribe `/etc/sddm.conf.d/99-lliphi.conf` con `[Theme] Current=lliphi` y `Font=Inter…`. SDDM lee `sddm.conf.d/` en orden
   alfabético y el último gana, así que `20-kubuntu.conf` no se toca.
 No sobrescribe nada que no sea suyo: si ya existe uno de los dos destinos y no lo instaló Lliphi, se detiene.
-Deja `UNDO.sh` en `$XDG_STATE_HOME/lliphi/respaldos/<fecha>_sddm/`: borra lo instalado (también con pkexec) y SDDM
+Deja `UNDO.sh` en `<respaldos>/<fecha>_sddm/`: borra lo instalado (también con pkexec) y SDDM
 vuelve al tema de Kubuntu en el próximo inicio.
 
 Uso:  python3 herramientas/instalar.py sddm            # simula
@@ -31,7 +31,6 @@ TEMA = Path("/usr/share/sddm/themes/lliphi")
 CONF = Path("/etc/sddm.conf.d/99-lliphi.conf")
 MARCA_CONF = "# Lliphi: tema de inicio de sesión (herramientas/instalar_sddm.py)"   # no cambia: identifica lo que instaló Lliphi
 CONTENIDO = f"{MARCA_CONF}\n[Theme]\nCurrent=lliphi\nFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1\n"   # formato de Qt 6 (decisiones 5.46)
-STATE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "lliphi"
 
 
 def ajeno() -> list[str]:
@@ -48,6 +47,9 @@ def ajeno() -> list[str]:
 
 def main(aplicar: bool | None = None) -> int:
     aplicar = "--aplicar" in sys.argv if aplicar is None else aplicar
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "herramientas"))
+    from nucleo import carpeta_respaldos  # decisiones 4.40: el disco de respaldos elegido, antes de tocar nada
+    respaldos = carpeta_respaldos("lliphi", exigir=aplicar)
     if not (ORIGEN / "Main.qml").exists():
         print("falta generado/sddm/lliphi (ejecuta herramientas/generar.py --aplicar)"); return 1
     malos = ajeno()
@@ -72,7 +74,7 @@ def main(aplicar: bool | None = None) -> int:
         r = subprocess.run(["pkexec", "/bin/sh", "-c", orden])
     if r.returncode:
         print(f"pkexec terminó con {r.returncode}: no se instaló nada (¿contraseña cancelada?)"); return 1
-    carpeta = STATE / "respaldos" / f"{datetime.now():%Y-%m-%d_%H%M%S}_sddm"
+    carpeta = respaldos / f"{datetime.now():%Y-%m-%d_%H%M%S}_sddm"
     carpeta.mkdir(parents=True, exist_ok=True)
     undo = carpeta / "UNDO.sh"
     undo.write_text("#!/usr/bin/env bash\n# UNDO del inicio de sesión de Lliphi: SDDM vuelve al tema anterior (Kubuntu) en el próximo inicio\n"
