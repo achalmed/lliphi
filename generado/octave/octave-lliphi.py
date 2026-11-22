@@ -430,15 +430,15 @@ FRAGMENTO = {
   },
   "terminal": {
    "color_b_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x1b\\x1b\\x1b\\x1b\\x1d\\x1d\\0\\0)",
-   "color_c_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x39\\x39nn\\xd6\\xd6\\0\\0)",
+   "color_c_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xe2\\xe2%%))\\0\\0)",
    "color_f_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\xff\\0\\0)",
-   "color_s_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x39\\x39nn\\xd6\\xd6\\0\\0)"
+   "color_s_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xe2\\xe2%%))\\0\\0)"
   },
   "variable_editor": {
    "color_a_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x16\\x16\\x17\\x17\\x19\\x19\\0\\0)",
    "color_b_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x10\\x10\\x10\\x10\\x12\\x12\\0\\0)",
    "color_f_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xea\\xea\\xeb\\xeb\\xed\\xed\\0\\0)",
-   "color_h_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\x39\\x39nn\\xd6\\xd6\\0\\0)",
+   "color_h_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xe2\\xe2%%))\\0\\0)",
    "color_s_2": "@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xfc\\xfc\\xfc\\xfc\\xfc\\xfc\\0\\0)"
   },
   "workspaceview": {

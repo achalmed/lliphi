@@ -206,6 +206,12 @@ Una entrada por decisión, con fecha, lo decidido y el motivo. Lo pendiente va a
   (carpetas azules, para el claro) y crea `Papirus-Dark-Lliphi`, un tema superpuesto que hereda de Papirus-Dark y solo declara
   enlaces a las variantes rojas de todo icono que acaba en una carpeta azul (lugares, `inode-directory`, `user-home`…). El
   oscuro usa ese superpuesto. Efecto secundario bueno: Home y Escritorio, que antes quedaban azules en el oscuro, ahora son rojos.
+- **4.41 (2026-11-22) El oscuro vuelve al rojo de Nothing (revierte 4.39; rige otra vez 4.25).** El autor vio su escritorio
+  oscuro en azul y aclaró que 4.39 fue un malentendido: el oscuro es rojo y el claro azul, como siempre (4.12, 4.25).
+  `acento.oscuro = rojo` en `modulos/esquema/ajustes.json` (base `#e22529`), regenerado con `paleta.py --aplicar` y
+  `generar.py --aplicar` (92 archivos, todos los pares de contraste en regla); lo generado queda idéntico al de antes de
+  4.39. Instalado sin cambiar la variante activa. Lo que motivó 4.39 (el rojo de selección parecido al de error, el azul
+  de Kvantum en conmutados y casillas) no se resuelve cambiando el acento.
 - **4.40 (2026-11-21) Los respaldos del instalador, en el disco que elija el usuario.** El autor no quiere respaldos en el disco de la máquina (estaba al 93 %): `herramientas/instalar.py`, `instalar.py gtk-root` e `instalar.py sddm` respaldan ahora en la carpeta que devuelve `carpeta_respaldos()` de `herramientas/nucleo/__init__.py`: `$LLIPHI_RESPALDOS`, o la clave `respaldos` de `$XDG_CONFIG_HOME/lliphi/instalar.json` (un disco externo), o, sin elección, `$XDG_STATE_HOME/lliphi/respaldos` como antes. Si se eligió una carpeta y no está (el disco sin montar), aplicar sale con 3 **antes de tocar nada** y no respalda en la máquina en su lugar; simular no la exige. Lliphi es autónomo y no lee `core/env.sh`: la elección vive en la configuración del usuario, fuera del repo, y no lleva rutas personales. Lliphi Studio lista los respaldos de la misma carpeta. Los 17 respaldos que había en `~/.local/state/lliphi/respaldos` se movieron a esa carpeta con la ruta de cada `UNDO.sh` corregida. Pruebas: `test_respaldos_en_el_disco_elegido`, `test_sin_el_disco_de_respaldos_no_se_instala_nada`.
 - **4.39 (2026-11-19) El acento del oscuro, azul como el del claro (supera a 4.25).** La auditoría visual de los trece
   programas de la familia de los studios mostró que el rojo de Nothing del oscuro (`#e22529`) casi coincide con el

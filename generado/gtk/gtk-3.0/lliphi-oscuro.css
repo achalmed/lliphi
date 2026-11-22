@@ -7,10 +7,10 @@
 @define-color theme_bg_color_breeze #1b1c1e;
 @define-color theme_base_color_breeze #101012;
 @define-color content_view_bg_breeze #101012;
-@define-color theme_view_hover_decoration_color_breeze #719def;
-@define-color theme_view_active_decoration_color_breeze #719def;
-@define-color theme_hovering_selected_bg_color_breeze #719def;
-@define-color theme_selected_bg_color_breeze #396ed6;
+@define-color theme_view_hover_decoration_color_breeze #f36259;
+@define-color theme_view_active_decoration_color_breeze #f36259;
+@define-color theme_hovering_selected_bg_color_breeze #f36259;
+@define-color theme_selected_bg_color_breeze #e22529;
 @define-color theme_selected_fg_color_breeze #fcfcfc;
 @define-color borders_breeze #3d3e42;
 @define-color unfocused_borders_breeze #3d3e42;
@@ -26,7 +26,7 @@
 @define-color insensitive_unfocused_fg_color_breeze #97989c;
 @define-color insensitive_unfocused_selected_bg_color_breeze #232426;
 @define-color insensitive_unfocused_selected_fg_color_breeze #97989c;
-@define-color link_color_breeze #9bbeff;
+@define-color link_color_breeze #ff968b;
 @define-color link_visited_color_breeze #bcbec1;
 @define-color error_color_breeze #fb817a;
 @define-color error_color_backdrop_breeze #fb817a;
@@ -44,14 +44,14 @@
 @define-color theme_button_background_backdrop_breeze #2e2f32;
 @define-color theme_button_background_insensitive_breeze #232426;
 @define-color theme_button_background_backdrop_insensitive_breeze #232426;
-@define-color theme_button_decoration_hover_breeze #719def;
-@define-color theme_button_decoration_hover_backdrop_breeze #719def;
-@define-color theme_button_decoration_focus_breeze #719def;
-@define-color theme_button_decoration_focus_backdrop_breeze #719def;
-@define-color theme_button_decoration_hover_insensitive_breeze mix(#719def, #1b1c1e, 0.5);
-@define-color theme_button_decoration_hover_backdrop_insensitive_breeze mix(#719def, #1b1c1e, 0.5);
-@define-color theme_button_decoration_focus_insensitive_breeze mix(#719def, #1b1c1e, 0.5);
-@define-color theme_button_decoration_focus_backdrop_insensitive_breeze mix(#719def, #1b1c1e, 0.5);
+@define-color theme_button_decoration_hover_breeze #f36259;
+@define-color theme_button_decoration_hover_backdrop_breeze #f36259;
+@define-color theme_button_decoration_focus_breeze #f36259;
+@define-color theme_button_decoration_focus_backdrop_breeze #f36259;
+@define-color theme_button_decoration_hover_insensitive_breeze mix(#f36259, #1b1c1e, 0.5);
+@define-color theme_button_decoration_hover_backdrop_insensitive_breeze mix(#f36259, #1b1c1e, 0.5);
+@define-color theme_button_decoration_focus_insensitive_breeze mix(#f36259, #1b1c1e, 0.5);
+@define-color theme_button_decoration_focus_backdrop_insensitive_breeze mix(#f36259, #1b1c1e, 0.5);
 @define-color theme_button_foreground_normal_breeze #eaebed;
 @define-color theme_button_foreground_backdrop_breeze #eaebed;
 @define-color theme_button_foreground_insensitive_breeze #97989c;
@@ -78,8 +78,8 @@
 @define-color theme_unfocused_text_color_breeze #eaebed;
 @define-color theme_unfocused_bg_color_breeze #1b1c1e;
 @define-color theme_unfocused_base_color_breeze #101012;
-@define-color theme_unfocused_selected_bg_color_breeze mix(#396ed6, #101012, 0.5);
-@define-color theme_unfocused_selected_bg_color_alt_breeze mix(#396ed6, #101012, 0.5);
+@define-color theme_unfocused_selected_bg_color_breeze mix(#e22529, #101012, 0.5);
+@define-color theme_unfocused_selected_bg_color_alt_breeze mix(#e22529, #101012, 0.5);
 @define-color theme_unfocused_selected_fg_color_breeze #fcfcfc;
 @define-color theme_unfocused_view_bg_color_breeze #161719;
 @define-color theme_unfocused_view_text_color_breeze #97989c;
@@ -93,4 +93,4 @@
 #floatingToolbox button, #pdfFloatingToolGrid button, window.darkMode #floatingToolbox button, window.darkMode #pdfFloatingToolGrid button {
   background: #2e2f32; color: #eaebed; border: none; }
 #floatingToolbox button:checked, window.darkMode #floatingToolbox button:checked {
-  background: #396ed6; color: #fcfcfc; border-color: #719def; box-shadow: none; }
+  background: #e22529; color: #fcfcfc; border-color: #f36259; box-shadow: none; }
