@@ -19,6 +19,9 @@ var paneles = [
                 }
             },
             {
+                "tipo": "org.kde.plasma.appmenu"
+            },
+            {
                 "tipo": "org.kde.plasma.panelspacer"
             },
             {
@@ -26,6 +29,32 @@ var paneles = [
             },
             {
                 "tipo": "org.kde.plasma.panelspacer"
+            },
+            {
+                "tipo": "org.kde.plasma.calculator"
+            },
+            {
+                "tipo": "org.kde.plasma.systemmonitor.memory",
+                "config": {
+                    "Appearance": {
+                        "chartFace": "org.kde.ksysguard.piechart",
+                        "title": "Memory Usage"
+                    },
+                    "SensorColors": {
+                        "memory/physical/used": "226,37,41"
+                    },
+                    "Sensors": {
+                        "highPrioritySensorIds": "[\"memory/physical/used\"]",
+                        "lowPrioritySensorIds": "[\"memory/physical/total\"]",
+                        "totalSensors": "[\"memory/physical/usedPercent\"]"
+                    }
+                }
+            },
+            {
+                "tipo": "org.kde.plasma.colorpicker"
+            },
+            {
+                "tipo": "org.kde.plasma.notes"
             },
             {
                 "tipo": "org.kde.plasma.systemtray"
