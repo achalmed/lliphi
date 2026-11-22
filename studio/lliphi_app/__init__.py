@@ -18,7 +18,7 @@ APP_NAME = "Lliphi Studio"
 APP_VERSION = "3.0.0"
 ORG_NAME = "achalma"
 VARIABLE_GUI_COMUN = "GUI_COMUN_DIR"
-INSTALAR = 'python3 -m pip install --user "gui-comun @ git+https://github.com/achalmed/gui-comun.git@v4.1.0"   # o GUI_COMUN_DIR=<repo gui-comun>'
+INSTALAR = 'python3 -m pip install --user "gui-comun @ git+https://github.com/achalmed/gui-comun.git@v4.2.0"   # o GUI_COMUN_DIR=<repo gui-comun>'
 
 
 def hay_gui_comun() -> bool:

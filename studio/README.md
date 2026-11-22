@@ -19,7 +19,7 @@ en [`docs/reingenieria.md`](../docs/reingenieria.md), que sustituye a `docs/redi
 
 ```bash
 /usr/bin/python3 -m venv --system-site-packages .venv && .venv/bin/pip install -r requirements.txt   # coloraide (paleta.py); una vez
-python3 -m pip install --user "gui-comun @ git+https://github.com/achalmed/gui-comun.git@v4.1.0"      # o GUI_COMUN_DIR=<repo gui-comun>
+python3 -m pip install --user "gui-comun @ git+https://github.com/achalmed/gui-comun.git@v4.2.0"      # o GUI_COMUN_DIR=<repo gui-comun>
 /usr/bin/python3 studio/main.py                       # desde la raíz de lliphi (el PySide6 del sistema es el que carga Kirigami)
 /usr/bin/python3 studio/main.py --area konsole        # abre en un área (o --destino <id>)
 /usr/bin/python3 studio/main.py --instalar-lanzador   # acceso directo en el menú de aplicaciones (-n simula)
