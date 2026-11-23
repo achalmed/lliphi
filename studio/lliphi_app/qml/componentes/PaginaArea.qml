@@ -118,7 +118,7 @@ ColumnLayout {
                             leftPadding: Kirigami.Units.largeSpacing
                             // 2026-11-19: el par elegido teñido con su marca; su etiqueta conserva su color (antes, una
                             // etiqueta roja sobre la fila roja del bloque lleno, ilegible)
-                            background: FondoFila { fila: filaPar }
+                            background: FondoSeleccion { elegida: filaPar.highlighted; sobre: filaPar.hovered; pulsada: filaPar.pressed; foco: filaPar.visualFocus }
                             onClicked: raiz.centro.fijarPar(index)
                             Accessible.name: modelData.destinoCorto + ": " + modelData.texto
                             contentItem: RowLayout {

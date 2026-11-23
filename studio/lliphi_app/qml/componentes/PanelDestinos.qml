@@ -107,7 +107,7 @@ ColumnLayout {
             rightInset: Kirigami.Units.smallSpacing / 2
             leftPadding: Kirigami.Units.largeSpacing
             // 2026-11-19: el área elegida teñida con su marca (antes, el bloque lleno del color de selección)
-            background: FondoFila { fila: area }
+            background: FondoSeleccion { elegida: area.highlighted; sobre: area.hovered; pulsada: area.pressed; foco: area.visualFocus }
             contentItem: RowLayout {
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Icon { source: area.icon.name; implicitWidth: Kirigami.Units.iconSizes.small; implicitHeight: implicitWidth }

@@ -5,6 +5,10 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
 ## [Unreleased]
 
 ### Changed
+- **Lliphi Studio: lo elegido sigue al esquema de color de la ventana** (2026-11-22, gui-comun 4.4): las áreas, los
+  pares de un área y la tarjeta de destino elegida usan `FondoSeleccion` y `EstiloSeleccion` de la base (se retira la
+  copia `FondoFila`); con «Ajustes ▸ Esquema de color de la ventana ▸ Lliphi Dark», lo elegido es un bloque lleno como
+  en Dolphin con el texto resaltado; con «Predeterminado», el tinte con su marca de siempre.
 - **Los respaldos del instalador, en el disco que se elija** (2026-11-21, decisiones 4.40): `instalar.py`, `gtk-root`
   y `sddm` respaldan en `$LLIPHI_RESPALDOS` o en la carpeta de `~/.config/lliphi/instalar.json` (un disco externo);
   sin elección, en `~/.local/state/lliphi/respaldos` como antes. Si el disco elegido no está, aplicar sale con 3 sin

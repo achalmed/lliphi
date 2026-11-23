@@ -13,6 +13,10 @@ QQC2.ItemDelegate {
     property var datos: ({})
     property bool elegida: false
     readonly property var compat: datos.compatibilidad || ({})
+    // el texto sobre la elegida: con «Lliphi Dark» (el bloque lleno de gui-comun 4.4), el resaltado; si no, el de siempre
+    readonly property color tinta: elegida ? EstiloSeleccion.texto(Kirigami.Theme.textColor, Kirigami.Theme.highlightedTextColor) : Kirigami.Theme.textColor
+    readonly property color tenue: elegida ? EstiloSeleccion.texto(Kirigami.Theme.disabledTextColor, Qt.alpha(Kirigami.Theme.highlightedTextColor, 0.75))
+                                           : Kirigami.Theme.disabledTextColor
 
     highlighted: elegida
     padding: Kirigami.Units.largeSpacing
@@ -20,7 +24,9 @@ QQC2.ItemDelegate {
 
     background: Rectangle {
         radius: Kirigami.Units.cornerRadius * 2
-        color: raiz.elegida ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.10)
+        // la elegida como el esquema de color de la ventana (EstiloSeleccion): teñida con el predeterminado, el bloque
+        // lleno con «Lliphi Dark»
+        color: raiz.elegida ? EstiloSeleccion.fondo(Kirigami.Theme.backgroundColor, Kirigami.Theme.highlightColor, 0.10)
              : raiz.hovered ? Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.hoverColor, 0.1) : Kirigami.Theme.backgroundColor
         border.width: 1
         border.color: raiz.elegida ? Kirigami.Theme.highlightColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, Kirigami.Theme.frameContrast)
@@ -29,15 +35,15 @@ QQC2.ItemDelegate {
     contentItem: ColumnLayout {
         spacing: Kirigami.Units.smallSpacing / 2
         RowLayout {
-            Kirigami.Heading { level: 3; text: raiz.datos.nombre || ""; Layout.fillWidth: true; elide: Text.ElideRight }
-            QQC2.Label { text: raiz.datos.formato || ""; color: Kirigami.Theme.disabledTextColor; font: Kirigami.Theme.smallFont }
+            Kirigami.Heading { level: 3; text: raiz.datos.nombre || ""; color: raiz.tinta; Layout.fillWidth: true; elide: Text.ElideRight }
+            QQC2.Label { text: raiz.datos.formato || ""; color: raiz.tenue; font: Kirigami.Theme.smallFont }
         }
         QQC2.Label {
             text: raiz.datos.resumenCorto || ""
             wrapMode: Text.WordWrap
             maximumLineCount: 2
             elide: Text.ElideRight
-            color: Kirigami.Theme.disabledTextColor
+            color: raiz.tenue
             Layout.fillWidth: true
         }
         Flow {
@@ -57,7 +63,7 @@ QQC2.ItemDelegate {
             readonly property string fecha: raiz.datos.construccion && raiz.datos.construccion !== "—" ? "construido " + raiz.datos.construccion : ""
             visible: text !== ""
             text: [raiz.compat.texto || "", fecha].filter(t => t).join(" · ")
-            color: raiz.compat.nivel === "negativo" ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.disabledTextColor
+            color: raiz.compat.nivel === "negativo" ? Kirigami.Theme.negativeTextColor : raiz.tenue
             font: Kirigami.Theme.smallFont
             elide: Text.ElideRight
             Layout.fillWidth: true
