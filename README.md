@@ -7,6 +7,8 @@ el azul de WhiteSur, Inter y JetBrains Mono, generado desde una sola fuente de t
 
 ![Lliphi Claro](muestras/capturas/claro-19-dolphin-konsole.png)
 
+Todas las capturas del proyecto, en [docs/capturas.md](docs/capturas.md).
+
 ## Uso
 
 ```bash
