@@ -7,9 +7,12 @@ genero: referencia
 
 # Capturas de `lliphi`
 
-Todas las capturas de la documentación del proyecto (7), tal como las genera
-`studio/capturar.py` o como se tomaron para la documentación. Cada una enlaza al archivo
-original en `docs/`.
+Todas las capturas de Lliphi Studio (7), tal como las genera `studio/capturar.py`.
+Cada una enlaza al archivo original en `docs/`.
+
+Las del **tema en el escritorio de verdad** —Dolphin, Konsole, los editores, el menú, las
+notificaciones, en claro y en oscuro— no están aquí: viven en `muestras/capturas/` y son las
+que publica el sitio.
 
 ## Lliphi studio acabado
 

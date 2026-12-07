@@ -7,6 +7,10 @@ el azul de WhiteSur, Inter y JetBrains Mono, generado desde una sola fuente de t
 
 ![Lliphi Claro](muestras/capturas/claro-19-dolphin-konsole.png)
 
+![Lliphi Studio, la Mesa de diseño: los tokens a la izquierda, la maqueta del escritorio pintada con ellos y los treinta destinos abajo](docs/figuras/lliphi-studio-oscuro.png)
+
+![Un destino paso a paso: Plasma con su claro y su oscuro lado a lado, y la instalación en seis pasos —plan, afectados, conflictos, ejecutar, verificar, informe](docs/figuras/lliphi-studio-pasos.png)
+
 Todas las capturas del proyecto, en [docs/capturas.md](docs/capturas.md).
 
 ## Uso
