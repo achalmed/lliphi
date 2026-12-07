@@ -32,7 +32,7 @@ Requiere Plasma 6 (probado en 6.6) y Python ≥ 3.10; nunca pide `sudo`, salvo e
 (`instalar.py sddm`, con pkexec). Para desarrollar:
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+/usr/bin/python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python modulos/esquema/paleta.py --aplicar  # tokens/tokens.json y contraste
 .venv/bin/python herramientas/generar.py --aplicar    # generado/ y sitio/generado/
 .venv/bin/python herramientas/generar.py validar      # módulos, dependencias, estructura KDE e integración
