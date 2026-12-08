@@ -84,6 +84,11 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
   `sesion.py arrancar --escritorios N` y un reintento si el shell recién arrancado aún escribía su configuración.
 
 ### Fixed
+- **Dolphin ya no corta el nombre en su barra de estado flotante** (2026-11-11): el Kvantum de Lliphi declara
+  `splitter_width=1` (`complementos/kvantum/ajustes.json`, `ancho_del_divisor`), como WhiteSur-opaque y Breeze. El
+  WhiteSur translúcido no lo declaraba y, con el divisor ancho que Kvantum pone por omisión, Dolphin 25 reservaba menos
+  sitio del que gastaba en márgenes (`DolphinStatusBar::updateWidthToContent`) y mostraba
+  «RV-SR-04_Kelinwin-Yochi-Jara-….pdf (PDF document, 59.1 KiB)» aunque la vista tuviera sitio.
 - **La sesión de prueba ya no se apaga con batería**: `herramientas/sesion.py` desactiva el apagado, la atenuación y la
   suspensión de la pantalla anidada en los tres perfiles de energía (corriente, batería y batería baja); antes solo en
   el de corriente, y con batería las capturas salían negras a los minutos.

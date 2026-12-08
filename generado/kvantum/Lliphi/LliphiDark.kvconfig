@@ -1,5 +1,6 @@
 # GENERADO por herramientas/generar.py desde tokens/ y fuentes/base/WhiteSur-kde; no editar
 [%General]
+splitter_width=1
 comment=Lliphi, derivado de WhiteSur-kde (GPL-3.0)
 author=Vince Liuice
 comment=A dark theme with translucency similar to the style of macOS Mojave

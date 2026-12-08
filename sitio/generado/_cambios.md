@@ -4,6 +4,29 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
 ## [Unreleased]
 
 ### Changed
+- **Los respaldos del instalador, en el disco que se elija** (2026-11-21, decisiones 4.40): `instalar.py`, `gtk-root`
+  y `sddm` respaldan en `$LLIPHI_RESPALDOS` o en la carpeta de `~/.config/lliphi/instalar.json` (un disco externo);
+  sin elección, en `~/.local/state/lliphi/respaldos` como antes. Si el disco elegido no está, aplicar sale con 3 sin
+  tocar nada, en lugar de respaldar en la máquina. Lliphi Studio lista los respaldos de esa misma carpeta.
+- **Kvantum sigue a la variante** (2026-11-18, decisiones 5.52): la vigilancia de `fondo-variante` pone `widgetStyle` en `kvantum` o `kvantum-dark` según el esquema, si Kvantum usa `Lliphi`, y avisa StyleChanged para las ventanas abiertas.
+
+### Fixed
+- **Un icono por tipo de documento y la X de cerrar legible** (2026-11-19, decisiones 4.38): en Dolphin, PDF, Markdown
+  y Word ya no salen con el mismo documento azul (un paquete MIME del usuario anula el `x-office-document` que Obsidian
+  y MarkText ponen a PDF y Markdown, y el superpuesto `<tema>-Lliphi` trae el PDF y el Markdown de Colloid y una hoja de
+  Word con W); `dialog-close` y `window-close` llevan la X en el texto sobre el acento, legible en el botón rojo
+  (4,52:1; antes 1,10:1).
+- **La vigilancia de la variante vuelve a arrancar con la sesión** (2026-11-18, decisiones 5.52): el `Exec` del inicio automático ya no lleva `$`, que `systemd-xdg-autostart-generator` dejaba literal; usa `~`.
+
+### Changed
+- **Lliphi Studio, una mesa de diseño** (2026-11-18, decisiones 5.51): a la izquierda, las rampas de color de los
+  tokens (neutros, acento, estados, los 16 ANSI, los semánticos y los contrastes WCAG; un clic copia el hex); a la
+  derecha, la maqueta del escritorio pintada con ellos (fondo, barra superior, ventana, Konsole, notificación y dock,
+  con los radios, opacidades y familias de los tokens), en claro u oscuro, que se repinta al cambiar `tokens.json`; al
+  pie, los destinos por área con su estado y «Generar lo que cambió» (F5), que verifica antes si hace falta. El cromo
+  sale todo de `Kirigami.Theme`; lo efímero va a la barra de estado y los avisos, a las notificaciones de KDE.
+  «Verificar lo generado» con deriva ya no se presenta como error. `capturar.py`: `--variante`, `--tocar-tokens`,
+  `--vivo` (cambio de esquema en un bus de sesión propio) y `--tokens-en-vivo`.
 - **Lliphi Studio usa las piezas comunes de `gui-comun` 3.1** (2026-11-03): la diferencia lado a lado
   (`VistaComparacion` y `gui_comun.diferencias`), los seis pasos (`PasosEscritura`) y las etiquetas (`EtiquetaNivel`);
   se retiran las copias propias. La instalación por pip pide `gui-comun` `v4.0.0`.
@@ -56,6 +79,11 @@ Formato de Keep a Changelog 1.1.0; versiones según SemVer 2.0.0. La versión de
   `sesion.py arrancar --escritorios N` y un reintento si el shell recién arrancado aún escribía su configuración.
 
 ### Fixed
+- **Dolphin ya no corta el nombre en su barra de estado flotante** (2026-11-11): el Kvantum de Lliphi declara
+  `splitter_width=1` (`complementos/kvantum/ajustes.json`, `ancho_del_divisor`), como WhiteSur-opaque y Breeze. El
+  WhiteSur translúcido no lo declaraba y, con el divisor ancho que Kvantum pone por omisión, Dolphin 25 reservaba menos
+  sitio del que gastaba en márgenes (`DolphinStatusBar::updateWidthToContent`) y mostraba
+  «RV-SR-04_Kelinwin-Yochi-Jara-….pdf (PDF document, 59.1 KiB)» aunque la vista tuviera sitio.
 - **La sesión de prueba ya no se apaga con batería**: `herramientas/sesion.py` desactiva el apagado, la atenuación y la
   suspensión de la pantalla anidada en los tres perfiles de energía (corriente, batería y batería baja); antes solo en
   el de corriente, y con batería las capturas salían negras a los minutos.

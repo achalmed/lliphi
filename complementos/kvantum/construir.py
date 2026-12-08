@@ -110,6 +110,11 @@ def generar(tokens: dict, marca: dict, destino: Path) -> list[Path]:
         for clave, token in claves.items():
             kv = re.sub(rf"^{re.escape(clave)}=.*$", f"{clave}={t[token]}", kv, flags=re.M)
         kv = kv.replace("[%General]", "[%General]\ncomment=Lliphi, derivado de WhiteSur-kde (GPL-3.0)", 1)
+        # el divisor fino, como WhiteSur-opaque y Breeze: con el de Kvantum por omisión, Dolphin cortaba el nombre en su
+        # barra de estado flotante (ajustes.json, ancho_del_divisor)
+        if (divisor := aj.get("ancho_del_divisor")) is not None:
+            kv = re.sub(r"^splitter_width=.*\n", "", kv, flags=re.M)
+            kv = kv.replace("[%General]", f"[%General]\nsplitter_width={int(divisor)}", 1)
         if not aj["ventanas_translucidas"][variante]:
             kv = re.sub(r"^translucent_windows=.*$", "translucent_windows=false", kv, flags=re.M)
         svg = (BASE / f"{ORIGEN[variante]}.svg").read_text(encoding="utf-8", errors="ignore")
